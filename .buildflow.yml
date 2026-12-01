@@ -4,3 +4,9 @@
 # AGENTS.md -> "BuildFlow nix-checker port-collision findings are false positives".
 skip_steps:
   - nix-checker
+  # dprint (markdown + pretty-yaml plugins) disagrees with this repo's
+  # formatter (treefmt: nixfmt + prettier, the CI `format` gate and pre-push
+  # hook): it rewrites Markdown table padding and YAML quote style, so each
+  # BuildFlow run and each push flip the same ~22 files back and forth.
+  # treefmt owns formatting here; dprint is skipped whole (no per-file key).
+  - dprint-format
