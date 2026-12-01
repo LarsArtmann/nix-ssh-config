@@ -1091,8 +1091,12 @@
         # babelfish); a nixpkgs change that drops either transport goes
         # red here instead of silently un-greeting fish users.
         nixos-fastfetch-fish = pkgs.runCommand "nixos-fastfetch-fish" { } ''
-          grep -q 'command -v fastfetch' ${fishForeignEnvEval.config.environment.etc."fish/foreign-env/loginShellInit".source}
-          grep -q 'command -v fastfetch' ${fishBabelfishEval.config.environment.etc."fish/loginShellInit.fish".source}
+          grep -q 'command -v fastfetch' ${
+            fishForeignEnvEval.config.environment.etc."fish/foreign-env/loginShellInit".source
+          }
+          grep -q 'command -v fastfetch' ${
+            fishBabelfishEval.config.environment.etc."fish/loginShellInit.fish".source
+          }
           echo ok > $out
         '';
 

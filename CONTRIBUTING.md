@@ -44,6 +44,7 @@ All PRs must pass (mirrored by CI):
 - `nix flake check --all-systems --no-build` — module evaluation on all supported systems
 - `nix flake check` — builds and runs the current system's checks
 - `nix fmt -- --fail-on-change` — formatting
+- `statix check` — Nix anti-pattern lint
 
 Note: `nix flake check --all-systems` without `--no-build` tries to build
 foreign-system check derivations and fails with a platform mismatch on any
