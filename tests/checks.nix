@@ -1233,7 +1233,7 @@
                 # zsh gets runtime proof as the second login-shell consumer
                 # of the hook (via /etc/zprofile): the greeting must not be
                 # bash-specific.
-                programs.zsh.enable = true;
+                programs.zsh.enable = false; # ZSH-KILL-SWITCH
                 system.stateVersion = "25.05";
               };
 
