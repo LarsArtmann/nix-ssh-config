@@ -1209,6 +1209,14 @@
         nixos-vm-sshd = pkgs.testers.nixosTest {
           name = "sshd-hardened-config";
 
+          # The driver's default global timeout is ONE HOUR: a guest that
+          # stops getting CPU (observed twice on 2026-12-01, both times
+          # while the first client ssh was outstanding) hangs the whole
+          # run for an hour before CI reports anything. The test needs
+          # ~25 s on an idle host; 15 minutes is ample headroom and turns
+          # a wedged VM into a red run instead of an hour of silence.
+          globalTimeout = 900;
+
           nodes = {
             server =
               { pkgs, ... }:
@@ -1321,6 +1329,8 @@
           };
 
           testScript = ''
+            import datetime as dt
+
             start_all()
             server.wait_for_unit("sshd.service")
             server.wait_for_open_port(22)
@@ -1416,11 +1426,17 @@
 
             with subtest("key auth succeeds"):
                 client.succeed("install -m 600 ${self}/tests/test-key /root/test-key")
-                client.succeed(
+                # Bounded on purpose: `succeed` runs the command with NO
+                # timeout, so a stalled ssh blocks the driver until the
+                # test's global timeout. A bounded, reported failure is
+                # worth more than an hour of silence.
+                status, output = client.execute(
                     "ssh -i /root/test-key"
                     + ssh_batch
-                    + " testuser@server -- true"
+                    + " testuser@server -- true 2>&1",
+                    timeout=dt.timedelta(seconds=120),
                 )
+                assert status == 0, f"first key login failed (status {status}): {output}"
 
             # Runtime support proof: every algorithm we configure must be
             # compiled into the installed OpenSSH (guards against the

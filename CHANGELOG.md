@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.6] — 2026-12-01
 
 ### Changed
 
@@ -37,6 +37,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `"OS:" not in output` checks passed even when the hook fired — the
   marker subtest survived a marker guard removed entirely. All negative
   assertions now ANSI-strip before checking
+- **VM test can no longer hang for an hour on a wedged guest**: the test
+  driver's default global timeout is one hour, so a guest that stopped
+  getting CPU (observed twice on 2026-12-01, both times with the first
+  client ssh outstanding) cost an hour of silence before CI reported
+  anything. The test now sets `globalTimeout = 900` and its first
+  key-auth assertion is bounded to 120 s and reports status plus output
 
 ### Added
 
@@ -64,7 +70,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   command — a preset marker inside the command string cannot work
   (env-probe proven)
 
-## [v0.1.5] - 2026-09-21
+## [0.1.5] — 2026-09-21
 
 ### Changed
 
@@ -405,7 +411,9 @@ initial commit and this tag.
 - `MIGRATION_TO_NIX_FLAKES_PROPOSAL.md` — all decisions implemented or
   documented elsewhere
 
-[Unreleased]: https://github.com/LarsArtmann/nix-ssh-config/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/LarsArtmann/nix-ssh-config/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/LarsArtmann/nix-ssh-config/compare/v0.1.5...v0.1.6
+[0.1.5]: https://github.com/LarsArtmann/nix-ssh-config/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/LarsArtmann/nix-ssh-config/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/LarsArtmann/nix-ssh-config/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/LarsArtmann/nix-ssh-config/compare/v0.1.1...v0.1.2
