@@ -172,9 +172,10 @@ in
         fastfetch binary is installed on the host; without it the hook is a
         no-op, so the option is safe to leave on everywhere. The hook runs
         from environment.loginShellInit, the one hook bash (/etc/profile),
-        zsh (/etc/zprofile) and fish (babelfish-translated) all execute for
-        login shells; guards on SSH_CONNECTION and SSH_TTY keep scp, sftp
-        subsystems, remote commands, local logins and scheduled jobs
+        zsh (/etc/zprofile) and fish all execute for login shells (fish via
+        its foreign-env shim by default, or a babelfish translation when
+        programs.fish.useBabelfish is set); guards on SSH_CONNECTION and
+        SSH_TTY keep scp, sftp subsystems, remote commands, local logins and scheduled jobs
         silent, and a marker variable fires it once per session (su, tmux
         panes). Set false to remove the hook entirely.
       '';
@@ -286,8 +287,11 @@ in
     # NixOS's /etc/profile never sources that directory (verified against
     # nixpkgs shells-environment.nix), so a profile.d file would be inert.
     # environment.loginShellInit is consumed by bash's /etc/profile, zsh's
-    # /etc/zprofile and fish's babelfish-translated loginShellInit - login
-    # shells only. POSIX sh inside: babelfish must be able to translate it.
+    # /etc/zprofile and fish (raw POSIX via fish/foreign-env/loginShellInit
+    # with the foreign-env shim by default, or babelfish-translated into
+    # fish/loginShellInit.fish when programs.fish.useBabelfish is set) -
+    # login shells only. POSIX sh inside: babelfish must be able to
+    # translate it.
     environment.loginShellInit = lib.mkIf config.services.ssh-server.fastfetchOnLogin ''
       # Greet interactive SSH logins with fastfetch when it is installed.
       # The guards keep scp, sftp subsystems, remote commands, local
