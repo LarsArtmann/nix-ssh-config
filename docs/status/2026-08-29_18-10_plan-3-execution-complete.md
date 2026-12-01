@@ -116,52 +116,52 @@ bare with the exit code in hand.
 
 ## f) Next things (priority order)
 
-1. Configure branch protection from the CONTRIBUTING checklist
+1. Configure branch protection from the CONTRIBUTING checklist **→ routed to TODO_LIST Open items row 2**
    (maintainer UI): require `checks-summary`, up-to-date branches.
-2. Re-verify + file the HM knownHosts request from
+2. Re-verify + file the HM knownHosts request from **→ routed to TODO_LIST Open items row 8**
    `docs/upstream/home-manager-knownhosts-draft.md`.
-3. Consider an upstream nixpkgs issue: sshd PAM `unixAuth` coupled to
+3. Consider an upstream nixpkgs issue: sshd PAM `unixAuth` coupled to **→ routed to TODO_LIST Open items row 9**
    `PasswordAuthentication` breaks PAM-backed 2FA on keys-only hosts
    (our module now compensates; upstream consumers don't).
-4. Release the PAM fix as v0.1.4 (it is a behavior fix consumers on
-   v0.1.3 want) — flow: date CHANGELOG, dry-run, `release.sh`.
-5. Downstream: bump to v0.1.4 after its tag (same explicit-paths
-   discipline).
-6. Implement HM-in-NixOS-VM per `docs/designs/hm-in-nixos-vm.md`.
-7. Table-driven HM fixture host (decided; next host-level option lands).
-8. Match-blocks feature per design (after HM-in-VM, to reuse its client).
-9. sops identity guide prose per outline; validate in the downstream VM.
-10. Watch the Sunday cron gate's first run (2026-08-30 04:17 UTC) for
-    nixpkgs drift.
-11. Dotfiles repo for `~/.config/crush/skills` (D5; maintainer setup).
-12. Binary-cache strategy for CI (theme 6; magic-nix-cache deprecation
+4. ~~Release the PAM fix as v0.1.4 (it is a behavior fix consumers on~~ done at `d9627c9`
+   ~~v0.1.3 want) — flow: date CHANGELOG, dry-run, `release.sh`.~~
+5. ~~Downstream: bump to v0.1.4 after its tag (same explicit-paths~~ done — both consumers lock `8c083ed` (past v0.1.4; their `flake.lock`, 2026-12-01)
+   ~~discipline).~~
+6. ~~Implement HM-in-NixOS-VM per `docs/designs/hm-in-nixos-vm.md`.~~ done at `ed56473`
+7. ~~Table-driven HM fixture host (decided; next host-level option lands).~~ done at `c48503f`
+8. Match-blocks feature per design (after HM-in-VM, to reuse its client). **→ routed to ROADMAP theme 5 "Module surface candidates" (match blocks)**
+9. sops identity guide prose per outline; validate in the downstream VM. **→ routed to ROADMAP theme 2 "Ecosystem integration" (age/sops guide)**
+10. ~~Watch the Sunday cron gate's first run (2026-08-30 04:17 UTC) for~~ done — the Sunday cron runs weekly (`check.yml` schedule); runs are visible in `gh run list`
+    ~~nixpkgs drift.~~
+11. ~~Dotfiles repo for `~/.config/crush/skills` (D5; maintainer setup).~~ done — parked — TODO_LIST Resolved decisions D5 and ROADMAP theme 6
+12. Binary-cache strategy for CI (theme 6; magic-nix-cache deprecation **→ routed to ROADMAP theme 6 "CI & infrastructure" (binary-cache strategy)**
     signals pending).
-13. Auto-merge + Dependabot groups after branch protection lands.
-14. Confirm golden policy D3 stays byte-stable-manual after the next
-    crypto change exercises `regen-golden.sh` for real.
-15. Re-verify the pinned-HM `hmBlock` helper assumptions if HM changes
+13. Auto-merge + Dependabot groups after branch protection lands. **→ routed to TODO_LIST Open items row 2**
+14. ~~Confirm golden policy D3 stays byte-stable-manual after the next~~ done — decided D3 — byte-stable manual regen (`scripts/regen-golden.sh` header, CONTRIBUTING)
+    ~~crypto change exercises `regen-golden.sh` for real.~~
+15. Re-verify the pinned-HM `hmBlock` helper assumptions if HM changes **→ routed to ROADMAP theme 3 "Test depth" (hmBlock representation-drift watch)**
     its settings representation (AGENTS gotcha documents the coupling).
-16. Address the `contentCheckCount` doc comment drift risk if the VM
-    check ever moves off x86_64-linux (exclusion list is explicit).
-17. Consider `nixosConfigurations`-style example host output for
+16. ~~Address the `contentCheckCount` doc comment drift risk if the VM~~ done at `78bafc1`
+    ~~check ever moves off x86_64-linux (exclusion list is explicit).~~
+17. Consider `nixosConfigurations`-style example host output for **→ routed to ROADMAP theme 5 "Module surface candidates" (example host output)**
     copy-paste consumers (theme 5; needs a design line).
-18. Evaluate `AuthorizedPrincipalsFile` support surface (theme 5
+18. Evaluate `AuthorizedPrincipalsFile` support surface (theme 5 **→ routed to ROADMAP theme 5 "Module surface candidates" (AuthorizedPrincipalsFile)**
     candidate, one option + tests).
-19. Evaluate per-user authorized keys as first-class option (theme 5
+19. Evaluate per-user authorized keys as first-class option (theme 5 **→ routed to ROADMAP theme 5 "Module surface candidates" (per-user authorized keys)**
     candidate; example already shows the pattern).
-20. ML-DSA watch executes 2026-12-01 with the matrix procedure.
-21. Track Home Manager's matchBlocks→settings deprecation window; our
+20. ML-DSA watch executes 2026-12-01 with the matrix procedure. **→ routed to ROADMAP theme 4 "Post-quantum completion"**
+21. Track Home Manager's matchBlocks→settings deprecation window; our **→ routed to ROADMAP theme 3 "Test depth" (hmBlock representation-drift watch) (HM matchBlocks deprecation window)**
     module uses settings natively, but eval fixtures pin behavior that
     may warn in future HM.
-22. Upstream the `listenAddresses` freeform-vs-option discovery as an
+22. Upstream the `listenAddresses` freeform-vs-option discovery as an **→ routed to ROADMAP theme 6 "CI & infrastructure" (upstream contributions)**
     nixpkgs doc improvement candidate (the `atom` type surprise).
-23. Measure VM test wall-clock after the third node (kbd-server) —
+23. Measure VM test wall-clock after the third node (kbd-server) — **→ routed to ROADMAP theme 6 "CI & infrastructure" (VM cost watch)**
     budget CI minutes; if >6min, split suites.
-24. Add `nix flake check --all-systems --no-build` to the pre-push hook
-    review: it already runs; confirm hook content stays in sync with CI
-    (they diverged once).
-25. Downstream: their TODO_LIST references `infra/hcloud.tf` that does
-    not exist yet — first-deployment blocked item, not ours to unblock.
+24. ~~Add `nix flake check --all-systems --no-build` to the pre-push hook~~ done — verified 2026-12-01 — the devShell hook runs fmt, statix, the all-systems eval and the full check, the order `AGENTS.md` documents
+    ~~review: it already runs; confirm hook content stays in sync with CI~~
+    ~~(they diverged once).~~
+25. ~~Downstream: their TODO_LIST references `infra/hcloud.tf` that does~~ **Won't implement — the downstream repo's TODO is outside this repo.**
+    ~~not exist yet — first-deployment blocked item, not ours to unblock.~~
 
 ## g) Three questions for the maintainer
 

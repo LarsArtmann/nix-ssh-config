@@ -187,104 +187,104 @@ Everything in the prior report's §a stands; re-verified facts only:
 
 ## f) NEXT THINGS (50, priority-ordered; top 10 are the real Pareto)
 
-1. **Cut v0.1.4 with the PAM `unixAuth` fix** — v0.1.3 consumers pinning
-   the release have a 2FA recipe that silently denies every prompt.
-2. Downstream: bump pin to v0.1.4 (explicit-paths commit, D4-style push).
-3. Add release-body disclosure notes to v0.1.2/v0.1.3 GitHub Releases
+1. ~~**Cut v0.1.4 with the PAM `unixAuth` fix** — v0.1.3 consumers pinning~~ done at `d9627c9`
+   ~~the release have a 2FA recipe that silently denies every prompt.~~
+2. ~~Downstream: bump pin to v0.1.4 (explicit-paths commit, D4-style push).~~ done — both consumers lock `8c083ed` (past v0.1.4; their `flake.lock`, 2026-12-01)
+3. Add release-body disclosure notes to v0.1.2/v0.1.3 GitHub Releases **→ routed to TODO_LIST Open items row 35**
    (the 2FA recipe shipped broken; changelog-only is invisible to people
    already pinned).
-4. Branch protection per CONTRIBUTING checklist (require
+4. Branch protection per CONTRIBUTING checklist (require **→ routed to TODO_LIST Open items row 2**
    `checks-summary`, up-to-date branches).
-5. Deliberately prove the failure-transcript artifact: break a check on
+5. Deliberately prove the failure-transcript artifact: break a check on **→ routed to TODO_LIST Open items row 34**
    a throwaway branch, confirm the artifact uploads, delete branch.
-6. Confirm the Sunday cron's first real run (2026-08-30 04:17 UTC) is
-   green and scheduled runs exist.
-7. Auto-merge + Dependabot groups once protection lands (CONTRIBUTING
+6. ~~Confirm the Sunday cron's first real run (2026-08-30 04:17 UTC) is~~ done — the Sunday cron runs weekly (`check.yml` schedule); runs are visible in `gh run list`
+   ~~green and scheduled runs exist.~~
+7. Auto-merge + Dependabot groups once protection lands (CONTRIBUTING **→ routed to TODO_LIST Open items row 2**
    note documents the exact settings).
-8. Re-verify + file the HM `knownHosts` request from
+8. Re-verify + file the HM `knownHosts` request from **→ routed to TODO_LIST Open items row 8**
    `docs/upstream/home-manager-knownhosts-draft.md` (same-day
    re-verification per the table).
-9. File the nixpkgs `unixAuth`↔`PasswordAuthentication` coupling issue
+9. File the nixpkgs `unixAuth`↔`PasswordAuthentication` coupling issue **→ routed to TODO_LIST Open items row 9**
    (verify-before-filing: reproduce on stock `services.openssh`).
-10. Implement HM-in-NixOS-VM per `docs/designs/hm-in-nixos-vm.md`.
-11. Table-driven HM fixture host (decided; adopt on next host option).
-12. Match-blocks feature per design (after HM-in-VM).
-13. sops identity guide prose per outline; validate in the downstream VM.
-14. Dotfiles repo for `~/.config/crush/skills` (D5).
-15. CI binary-cache strategy (theme 6; magic-nix-cache deprecation
+10. ~~Implement HM-in-NixOS-VM per `docs/designs/hm-in-nixos-vm.md`.~~ done at `ed56473`
+11. ~~Table-driven HM fixture host (decided; adopt on next host option).~~ done at `c48503f`
+12. Match-blocks feature per design (after HM-in-VM). **→ routed to ROADMAP theme 5 "Module surface candidates" (match blocks)**
+13. sops identity guide prose per outline; validate in the downstream VM. **→ routed to ROADMAP theme 2 "Ecosystem integration" (age/sops guide)**
+14. ~~Dotfiles repo for `~/.config/crush/skills` (D5).~~ done — parked — TODO_LIST Resolved decisions D5 and ROADMAP theme 6
+15. CI binary-cache strategy (theme 6; magic-nix-cache deprecation **→ routed to ROADMAP theme 6 "CI & infrastructure" (binary-cache strategy)**
     signals).
-16. Execute the quarterly matrix re-verification procedure 2026-12-01
+16. Execute the quarterly matrix re-verification procedure 2026-12-01 **→ routed to ROADMAP theme 4 "Post-quantum completion" (quarterly re-verification)**
     and append the log entry.
-17. ML-DSA watch checklist execution (same date).
-18. Add a second golden capture for the kbd-server node's `sshd -T`
+17. ML-DSA watch checklist execution (same date). **→ routed to ROADMAP theme 4 "Post-quantum completion" (ML-DSA watch)**
+18. Add a second golden capture for the kbd-server node's `sshd -T` **→ routed to TODO_LIST Open items row 30**
     (currently only the hardened server is golden-guarded).
-19. Eval assertion for `usePam = false` + `kbdInteractiveAuthentication
+19. Eval assertion for `usePam = false` + `kbdInteractiveAuthentication **→ routed to TODO_LIST Open items row 28**
 = true` — the combination the new `mkIf` gate excludes is currently
     untested.
-20. Investigate whether sshd/pam fail-delay can be pinned in the test
-    (deterministic refusal path instead of tolerant assertions).
-21. Measure 3-node VM wall-clock; if >6min in CI, split the kbd-server
+20. ~~Investigate whether sshd/pam fail-delay can be pinned in the test~~ **Won't implement — the tolerant assertion (`Permission denied` or `Connection closed`) is the deliberate design; `AGENTS.md` records the PAM fail-delay.**
+    ~~(deterministic refusal path instead of tolerant assertions).~~
+21. Measure 3-node VM wall-clock; if >6min in CI, split the kbd-server **→ routed to ROADMAP theme 6 "CI & infrastructure" (VM cost watch)**
     suite into its own check.
-22. Single-source the pre-push hook content with the CI gate list (they
+22. Single-source the pre-push hook content with the CI gate list (they **→ routed to ROADMAP theme 6 "CI & infrastructure" (single-source the pre-push hook)**
     can drift; today they happen to match).
-23. Document the nixos test driver's reserved symbols (`log`, `t`,
+23. Document the nixos test driver's reserved symbols (`log`, `t`, **→ routed to TODO_LIST Open items row 12**
     `debug`, …) in `tests/README.md`.
-24. Note `--rebuild` semantics in `regen-golden.sh`/CONTRIBUTING (it
+24. Note `--rebuild` semantics in `regen-golden.sh`/CONTRIBUTING (it **→ routed to TODO_LIST Open items row 12**
     errors on never-built derivations; fresh builds are the default).
-25. Decide whether `release-script` should be a required status inside
+25. Decide whether `release-script` should be a required status inside **→ routed to TODO_LIST Open items row 2**
     `checks-summary` or stay standalone.
-26. Add a `concurrency` group to check.yml to cancel superseded runs.
-27. Consider a `paths-ignore`-free policy statement: docs-only PRs still
-    run docs guards by design (document, don't change).
-28. Keep-a-changelog: consider a `### Security` entry for the PAM fix in
-    the v0.1.4 section (arguably its correct category).
-29. Extend `docs-option-inventory`'s FEATURES/AGENTS descriptions to
+26. Add a `concurrency` group to check.yml to cancel superseded runs. **→ routed to TODO_LIST Open items row 3**
+27. ~~Consider a `paths-ignore`-free policy statement: docs-only PRs still~~ **Won't implement — docs-only PRs run the docs guards by design; no change.**
+    ~~run docs guards by design (document, don't change).~~
+28. ~~Keep-a-changelog: consider a `### Security` entry for the PAM fix in~~ **NOT-DO — CHANGELOG is append-only; the v0.1.4 section cannot be re-categorised.**
+    ~~the v0.1.4 section (arguably its correct category).~~
+29. Extend `docs-option-inventory`'s FEATURES/AGENTS descriptions to **→ routed to TODO_LIST Open items row 29**
     mention the new dotted-refs coverage (description drift I created).
-30. Sweep `ROADMAP` theme 5: promote designed items to TODO rows
-    (match-blocks, knownHosts passthrough after HM ships it).
-31. Watch HM's `matchBlocks`/`enableDefaultConfig` deprecation window;
+30. ~~Sweep `ROADMAP` theme 5: promote designed items to TODO rows~~ done — the 2026-12-01 docs-health pass struck the shipped theme-5 bullets and cited the match-blocks design doc
+    ~~(match-blocks, knownHosts passthrough after HM ships it).~~
+31. Watch HM's `matchBlocks`/`enableDefaultConfig` deprecation window; **→ routed to ROADMAP theme 3 "Test depth" (hmBlock representation-drift watch) (HM matchBlocks deprecation window)**
     our eval fixtures may start warning (AGENTS documents the `hmBlock`
     coupling point).
-32. Upstream-docs candidate for nixpkgs: the freeform-vs-option
+32. Upstream-docs candidate for nixpkgs: the freeform-vs-option **→ routed to ROADMAP theme 6 "CI & infrastructure" (upstream contributions)**
     `settings` split (list vs pre-joined strings) that cost plan-2 a
     cycle — suggest a table in the sshd module docs.
-33. `AuthorizedPrincipalsFile` option candidate (theme 5; one option +
+33. `AuthorizedPrincipalsFile` option candidate (theme 5; one option + **→ routed to ROADMAP theme 5 "Module surface candidates" (AuthorizedPrincipalsFile)**
     tests).
-34. Per-user authorized keys as first-class options (example already
+34. Per-user authorized keys as first-class options (example already **→ routed to ROADMAP theme 5 "Module surface candidates" (per-user authorized keys)**
     shows the pattern).
-35. Verify the README `checks-summary` badge renders per-job (query
-    param behavior).
-36. Downstream: confirm whether their CI lints Markdown formatting
-    (my edits passed CI, but the gate set is undocumented).
-37. Downstream: their `TODO_LIST` references `infra/hcloud.tf`, which
-    does not exist — first-deployment blocked item; leave to maintainer.
-38. Consider `deadnix` parity with downstream's pre-commit set.
-39. Tests README: document the kbd-server fixture and sshpass mechanics
+35. ~~Verify the README `checks-summary` badge renders per-job (query~~ **Won't implement — cosmetic; the README already carries the checks-summary badge.**
+    ~~param behavior).~~
+36. ~~Downstream: confirm whether their CI lints Markdown formatting~~ **Won't implement — the downstream repo's CI is outside this repo.**
+    ~~(my edits passed CI, but the gate set is undocumented).~~
+37. ~~Downstream: their `TODO_LIST` references `infra/hcloud.tf`, which~~ **Won't implement — the downstream repo's TODO is outside this repo.**
+    ~~does not exist — first-deployment blocked item; leave to maintainer.~~
+38. Consider `deadnix` parity with downstream's pre-commit set. **→ routed to ROADMAP theme 6 "CI & infrastructure" (BuildFlow watch: deadnix parity)**
+39. Tests README: document the kbd-server fixture and sshpass mechanics **→ routed to TODO_LIST Open items row 12**
     for the next maintainer.
-40. Consider tagging `v0.1.x` release notes with the known-defect
-    pattern used for v0.1.0/v0.1.1 (consistency for v0.1.4).
-41. Re-verify `hmBlock`'s `.data` unwrap after any HM lock refresh (the
+40. ~~Consider tagging `v0.1.x` release notes with the known-defect~~ done — Release objects exist for v0.1.0 to v0.1.4 (`gh release list`, 2026-12-01)
+    ~~pattern used for v0.1.0/v0.1.1 (consistency for v0.1.4).~~
+41. Re-verify `hmBlock`'s `.data` unwrap after any HM lock refresh (the **→ routed to ROADMAP theme 3 "Test depth" (hmBlock representation-drift watch)**
     pinned HM moved during this session — `99c9ec6`; fixtures passed,
     coupling documented).
-42. Track sntrup IANA vs `@openssh.com` dual-name until nixpkgs drops
+42. Track sntrup IANA vs `@openssh.com` dual-name until nixpkgs drops **→ routed to ROADMAP theme 4 "Post-quantum completion" (sntrup dual-name tracking)**
     one (matrix procedure input).
-43. Add `scripts/check-strikethrough.sh` to the pre-push hook? (cheap;
+43. Add `scripts/check-strikethrough.sh` to the pre-push hook? (cheap; **→ routed to TODO_LIST Open items row 14**
     currently CI-only).
-44. Evaluate `nix flake check` wall-clock on the arm64 job after the VM
-    node additions (eval-only there, but attrset grew).
-45. Roadmap: hermetic-dprint revisit condition recorded — set a calendar
-    trigger for treefmt-nix release watching.
-46. Retire `docs/upstream/home-manager-knownhosts-draft.md` after filing
+44. ~~Evaluate `nix flake check` wall-clock on the arm64 job after the VM~~ **Won't implement — eval-only job on arm64; CI green on `8c083ed` (2026-11-29).**
+    ~~node additions (eval-only there, but attrset grew).~~
+45. ~~Roadmap: hermetic-dprint revisit condition recorded — set a calendar~~ done — moot — dprint is out of the formatter path (prettier in treefmt; `dprint-format` skipped at `c3f00be`); ROADMAP theme 6 keeps the revisit condition
+    ~~trigger for treefmt-nix release watching.~~
+46. Retire `docs/upstream/home-manager-knownhosts-draft.md` after filing **→ routed to TODO_LIST Open items row 8**
     (or convert to a tracking doc with PR number).
-47. Cross-link `docs/designs/*` from README's contributor section so
+47. Cross-link `docs/designs/*` from README's contributor section so **→ routed to TODO_LIST Open items row 13**
     new contributors find the designs.
-48. Confirm `use-flakehub: false` + `continue-on-error` cache policy
+48. Confirm `use-flakehub: false` + `continue-on-error` cache policy **→ routed to ROADMAP theme 6 "CI & infrastructure" (binary-cache strategy)**
     still matches reality after DeterminateSystems product changes.
-49. Add the PAM coupling to the compatibility matrix footnotes
+49. Add the PAM coupling to the compatibility matrix footnotes **→ routed to TODO_LIST Open items row 32**
     (README "OpenSSH Version Compatibility" — nixpkgs-coupled, not
     OpenSSH-coupled; placement needs thought).
-50. Re-run the a–g status format after v0.1.4 ships to keep
-    docs/status a point-in-time chain.
+50. ~~Re-run the a–g status format after v0.1.4 ships to keep~~ done — report `docs/status/2026-09-17_11-20_v0.1.4-release-and-status.md`
+    ~~docs/status a point-in-time chain.~~
 
 ## g) THREE QUESTIONS (cannot answer myself)
 

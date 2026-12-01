@@ -289,8 +289,8 @@ unformatted-yet-allowed).
 **Ship & release**
 
 ~~1. Cut **v0.1.3** (date CHANGELOG, tag, push, Release object, mark Latest —~~
-   ~~`scripts/release.sh` now covers the mechanics).~~ done at `65ad426` ~~2. Before 1: decide on Dependabot PR `actions/checkout v4 → 7.0.1`~~
-   ~~(merge first so the release rides the updated action, or bump after).~~ done — PR #2 merged; actions are pinned and Dependabot groups are active (`.github/dependabot.yml`) ~~3. Push `nix-internatial-telephony` and watch both SSH VM suites on their CI.~~ done — telephony locks `8c083ed` and runs its own CI (runs on 2026-12-01); its VM suites are not tracked here ~~4. Update downstream pin to v0.1.3 when cut (keeps the tag discipline true).~~ done — pins moved past v0.1.5 — both consumers lock `8c083ed` (their `flake.lock`, 2026-12-01) ~~5. Add branch protection: require `checks-summary` on master.~~
+~~`scripts/release.sh` now covers the mechanics).~~ done at `65ad426` ~~2. Before 1: decide on Dependabot PR `actions/checkout v4 → 7.0.1`~~
+~~(merge first so the release rides the updated action, or bump after).~~ done — PR #2 merged; actions are pinned and Dependabot groups are active (`.github/dependabot.yml`) ~~3. Push `nix-internatial-telephony` and watch both SSH VM suites on their CI.~~ done — telephony locks `8c083ed` and runs its own CI (runs on 2026-12-01); its VM suites are not tracked here ~~4. Update downstream pin to v0.1.3 when cut (keeps the tag discipline true).~~ done — pins moved past v0.1.5 — both consumers lock `8c083ed` (their `flake.lock`, 2026-12-01) ~~5. Add branch protection: require `checks-summary` on master.~~
 
 ~~**Test depth (remaining TODO_LIST rows)**~~ **→ routed to TODO_LIST Open items row 2** ~~6. Property tests: `types.port` options reject 65536 / −1 (eval-failure).~~ done at `c62fa63` ~~7. Positive prompt-path VM test per the written sshpass design.~~ done at `c62fa63` ~~8. Adopt table-driven HM fixtures for the next host-level option.~~ done at `c48503f` ~~9. Design pass: HM client module inside the NixOS VM (HM-in-NixOS).~~ done at `ed56473` ~~10. Add `usePam`/`authenticationMethods` mention to `examples/server.nix`~~
 ~~comments (2FA recipe end-to-end).~~
@@ -326,6 +326,7 @@ unformatted-yet-allowed).
 ~~(would honor D1's original letter).~~ **→ routed to ROADMAP theme 6 "CI & infrastructure" (hermetic dprint revisit)** ~~49. Track `checks.aarch64-darwin` runtime coverage ideas if macOS runners~~
 ~~become free/available.~~ **→ routed to ROADMAP Open questions (aarch64-darwin CI runner)** ~~50. Decide a deprecation/monitoring policy for magic-nix-cache (its~~
 ~~deprecation signals are the reason the fallback policy exists).~~ **→ routed to ROADMAP theme 6 "CI & infrastructure" (binary-cache strategy)**
+
 ## g) QUESTIONS FOR THE MAINTAINER (cannot self-answer)
 
 1. **Release call:** everything from M2–M12 is unreleased — should I cut

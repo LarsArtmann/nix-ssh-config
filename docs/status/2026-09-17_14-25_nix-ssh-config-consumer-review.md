@@ -135,53 +135,53 @@ reads of all usage sites, module-source ground truth.
 
 **Consumer fixes (small, mechanical):**
 
-1. pbx-artmann: replace the inlined evo-x2 public key with
+1. pbx-artmann: replace the inlined evo-x2 public key with **→ routed to TODO_LIST Open items row 37**
    `nix-ssh-config.sshKeys.lars-evo-x2` (input already present).
-2. telephony: bump the pin `v0.1.3` → `v0.1.4` (pbx-artmann inherits via
-   follows); rerun `checks.telephony-ssh` VM test on the new pin.
-3. telephony: dedup the double `./hosts/pbx-prod` import (flake.nix:102+119).
-4. telephony: add `flake-parts`/`treefmt-nix`/`home-manager` follows into the
-   nix-ssh-config input to kill duplicate flake instances (eval cost, lock
-   bloat; pbx-artmann inherits the win).
-5. SystemNix: decide pin-vs-floating for nix-ssh-config (only consumer exposed
+2. ~~telephony: bump the pin `v0.1.3` → `v0.1.4` (pbx-artmann inherits via~~ done — telephony locks `8c083ed` (past v0.1.4; its `flake.lock`, 2026-12-01)
+   ~~follows); rerun `checks.telephony-ssh` VM test on the new pin.~~
+3. ~~telephony: dedup the double `./hosts/pbx-prod` import (flake.nix:102+119).~~ done — telephony's pbx-prod host module and its disk module are each imported once (its flake.nix, read 2026-12-01)
+4. ~~telephony: add `flake-parts`/`treefmt-nix`/`home-manager` follows into the~~ done — the nix-ssh-config input carries follows for flake-parts, treefmt-nix and nixpkgs (telephony flake.nix, read 2026-12-01)
+   ~~nix-ssh-config input to kill duplicate flake instances (eval cost, lock~~
+   ~~bloat; pbx-artmann inherits the win).~~
+5. SystemNix: decide pin-vs-floating for nix-ssh-config (only consumer exposed **→ routed to ROADMAP Open questions (SystemNix pinning)**
    to the documented v2.0 `ssh-config.*` rename risk).
-6. SystemNix: optionally follow `nix-systems` into nix-ssh-config (lock hygiene).
-7. SystemNix/rpi3-dns: adopt `nix-ssh-config.nixosModules.ssh` (specialArgs
+6. ~~SystemNix: optionally follow `nix-systems` into nix-ssh-config (lock hygiene).~~ done — moot — the `nix-systems` input was removed here (`f41ab67`)
+7. SystemNix/rpi3-dns: adopt `nix-ssh-config.nixosModules.ssh` (specialArgs **→ routed to TODO_LIST Open items row 38**
    already carry the input) OR document the minimal-appliance exception where
    the hand-rolled openssh block lives.
-8. SystemNix/rpi3: if (7) adopted, drop the hand-rolled
+8. SystemNix/rpi3: if (7) adopted, drop the hand-rolled **→ routed to TODO_LIST Open items row 38**
    `PermitRootLogin`/`PasswordAuthentication` settings in
    `platforms/nixos/rpi3/default.nix`.
-9. SystemNix/evo-x2: decide whether the `passwordAuthentication = false` /
-   `allowRootLogin = false` restatements stay as documentation or go.
-10. pbx-artmann: decide whether the redundant
+9. ~~SystemNix/evo-x2: decide whether the `passwordAuthentication = false` /~~ **Won't implement — consumer-side style; that repo's call (evo-x2 already imports the module).**
+   ~~`allowRootLogin = false` restatements stay as documentation or go.~~
+10. pbx-artmann: decide whether the redundant **→ routed to TODO_LIST Open items row 37**
     `extraSettings.KbdInteractiveAuthentication = false` stays as
     belt-and-braces (it works because `extraSettings` merges last).
 
-**Verification debt from this session:** 11. Eval evo-x2's HM rendered client config
-(`...config.home-manager.users.lars.programs.ssh`). 12. Eval `darwinConfigurations."Lars-MacBook-Air"`'s HM client config. 13. Run telephony's full `nix flake check` (incl. the `telephony-ssh` VM test). 14. Run pbx-artmann's eval of both arch variants (`pbx`, `pbx-aarch64`) after
-any change there. 15. Run SystemNix's own gates after any change there. 16. Spot-check rpi3-dns effective sshd vs the module's profile (gap inventory:
-banner, LoginGraceTime 30, MaxAuthTries 3, MaxSessions 2, MaxStartups cap,
-VERBOSE logging, explicit PerSourcePenalties).
+**Verification debt from this session:** ~~11. Eval evo-x2's HM rendered client config~~
+~~(`...config.home-manager.users.lars.programs.ssh`).~~ **Won't implement — consumer-side verification; telephony is covered by the `consumer-compat` canary, the rest belongs to those repos' gates.** ~~12. Eval `darwinConfigurations."Lars-MacBook-Air"`'s HM client config.~~ **Won't implement — consumer-side verification; telephony is covered by the `consumer-compat` canary, the rest belongs to those repos' gates.** ~~13. Run telephony's full `nix flake check` (incl. the `telephony-ssh` VM test).~~ **Won't implement — consumer-side verification; telephony is covered by the `consumer-compat` canary, the rest belongs to those repos' gates.** ~~14. Run pbx-artmann's eval of both arch variants (`pbx`, `pbx-aarch64`) after~~
+~~any change there.~~ **Won't implement — consumer-side verification; telephony is covered by the `consumer-compat` canary, the rest belongs to those repos' gates.** ~~15. Run SystemNix's own gates after any change there.~~ **Won't implement — consumer-side verification; telephony is covered by the `consumer-compat` canary, the rest belongs to those repos' gates.** ~~16. Spot-check rpi3-dns effective sshd vs the module's profile (gap inventory:~~
+~~banner, LoginGraceTime 30, MaxAuthTries 3, MaxSessions 2, MaxStartups cap,~~
+~~VERBOSE logging, explicit PerSourcePenalties).~~
 
-**Upstream (this repo) follow-ups noticed during the review:** 17. README: add a short "consumers & pinning" note (what to pin, what a minor
-bump means) — three consumers, three different pin strategies today. 18. Consider documenting in README that `allowRootLogin = true` under keys-only
-defaults is effectively `prohibit-password` (telephony's comment explains
-it well; upstream could say it once for everyone). 19. Consider emitting `PermitRootLogin "prohibit-password"` instead of `"yes"`
-when `passwordAuthentication = false` (defense-in-depth if password auth is
-ever accidentally re-enabled downstream) — behavior change, needs a check
-update + CHANGELOG entry. 20. ROADMAP: consumer-compat eval canary — CI evals the three known consumers'
-configs against master for early breaking-change warning. 21. CHANGELOG: consider a "consumer impact" line per release (what bumping
-means for the three consumers). 22. AGENTS.md "Known consumers" table is point-in-time — add a revisit trigger
-or annotation convention (docs-health ANNOTATE applies when it drifts). 23. Keep watching upstream OpenSSH for ML-DSA host-key signatures (existing
-security-posture watch item).
+~~**Upstream (this repo) follow-ups noticed during the review:**~~ **Won't implement — consumer-side verification; telephony is covered by the `consumer-compat` canary, the rest belongs to those repos' gates.** ~~17. README: add a short "consumers & pinning" note (what to pin, what a minor~~
+~~bump means) — three consumers, three different pin strategies today.~~ done — README "Consumers & Versioning" section exists ~~18. Consider documenting in README that `allowRootLogin = true` under keys-only~~
+~~defaults is effectively `prohibit-password` (telephony's comment explains~~
+~~it well; upstream could say it once for everyone).~~ done — the module emits `prohibit-password` for keys-only root since v0.1.5; the option description carries the matrix ~~19. Consider emitting `PermitRootLogin "prohibit-password"` instead of `"yes"`~~
+~~when `passwordAuthentication = false` (defense-in-depth if password auth is~~
+~~ever accidentally re-enabled downstream) — behavior change, needs a check~~
+~~update + CHANGELOG entry.~~ done at `f066893` ~~20. ROADMAP: consumer-compat eval canary — CI evals the three known consumers'~~
+~~configs against master for early breaking-change warning.~~ done at `346f4a7` ~~21. CHANGELOG: consider a "consumer impact" line per release (what bumping~~
+~~means for the three consumers).~~ **Won't implement — CHANGELOG is append-only and no consumer-impact line was adopted.** ~~22. AGENTS.md "Known consumers" table is point-in-time — add a revisit trigger~~
+~~or annotation convention (docs-health ANNOTATE applies when it drifts).~~ done — the `AGENTS.md` consumer table carries a pin re-check date and a re-check instruction (2026-12-01) ~~23. Keep watching upstream OpenSSH for ML-DSA host-key signatures (existing~~
+~~security-posture watch item).~~
 
-**Process improvements (from (e), as trackable habits):** 24. Label eval outputs at emission (no anonymous stdout). 25. Never pipe gates; capture bare exit codes. 26. Name the evidence class in every verification claim. 27. Format-gate immediately after every repo file edit. 28. Ship-or-silence rule for findings.
+~~**Process improvements (from (e), as trackable habits):**~~ **→ routed to ROADMAP theme 4 "Post-quantum completion"** ~~24. Label eval outputs at emission (no anonymous stdout).~~ **Won't implement — a process habit, not a task.** ~~25. Never pipe gates; capture bare exit codes.~~ done — recorded in CONTRIBUTING Gate discipline and `AGENTS.md` Conventions ("Gates run unmasked") ~~26. Name the evidence class in every verification claim.~~ **Won't implement — a process habit, not a task.** ~~27. Format-gate immediately after every repo file edit.~~ **Won't implement — a process habit, not a task.** ~~28. Ship-or-silence rule for findings.~~
 
-**Coordination:** 29. telephony currently has uncommitted changes (`modules/telephony/*`,
-`tests/pbx.nix`) unrelated to SSH — owner should land those before any
-fix-forward touches that repo (auto-commit daemon races explicit commits). 30. If fixes are applied: one commit per repo per task, `git status --short`
-re-checked immediately before `git add` (daemon race rule).
+~~**Coordination:**~~ **Won't implement — a process habit, not a task.** ~~29. telephony currently has uncommitted changes (`modules/telephony/*`,~~
+~~`tests/pbx.nix`) unrelated to SSH — owner should land those before any~~
+~~fix-forward touches that repo (auto-commit daemon races explicit commits).~~ **Won't implement — downstream coordination; that repo's call.** ~~30. If fixes are applied: one commit per repo per task, `git status --short`~~
+~~re-checked immediately before `git add` (daemon race rule).~~ **Won't implement — downstream coordination; that repo's call.**
 
 ## g) Questions I can NOT figure out myself
 

@@ -113,13 +113,9 @@ decoration.
   `docs/planning/` (no HTML reports). Fully resolved reports are annotated
   inline (strikethrough + evidence) and `git mv`'d into `docs/status/archived/`.
 - The annotation grammar: a RESOLVED item is struck whole and carries its
-  verdict — `~~item~~ done at \`hash\`` (the hash must resolve in this repo),
-  `~~item~~ done — <evidence>`, `**Won't implement — reason.**` or
-  `**NOT-DO — reason.**`. A ROUTED item is NOT struck: it keeps its text and
-  gains the arrow form `**→ routed to TODO_LIST <section> <row> row**` (or
-  `→ routed to ROADMAP <theme>`) naming the living row that owns it — a
-  struck `→ TODO_LIST — still open` is a verdict-less strike and fails
-  `docs-gates annotate`. Multi-line strikethroughs are legal in prose lists.
+  verdict — `~~item~~ done at \`hash\``(the hash must resolve in this repo),`~~item~~ done — <evidence>`, `**Won't implement — reason.**`or`**NOT-DO — reason.**`. A ROUTED item is NOT struck: it keeps its text and
+gains the arrow form `**→ routed to TODO_LIST <section> <row> row**`(or`→ routed to ROADMAP <theme>`) naming the living row that owns it — a
+struck `→ TODO_LIST — still open`is a verdict-less strike and fails`docs-gates annotate`. Multi-line strikethroughs are legal in prose lists.
 - Strikethrough balance is enforced mechanically: CI (and the local
   equivalent — an awk scan counting `~~` markers per file, code spans and
   fences excluded) fails on any unbalanced pair. The render-check step that

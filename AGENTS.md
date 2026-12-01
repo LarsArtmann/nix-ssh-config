@@ -169,11 +169,11 @@ Public keys are tracked in `ssh-keys/*.pub`; private keys are gitignored. The `s
 
 ## Known consumers (eval-verified 2026-09-17; pins re-checked 2026-12-01)
 
-| Consumer                      | Pin               | Usage                                                                                                                                                                            |
-| ----------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Consumer                      | Pin                                | Usage                                                                                                                                                                                                                                     |
+| ----------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `nix-international-telephony` | `master` @ `8c083ed` (post-v0.1.5) | Server module on `pbx` (VM) + `pbx-prod`; `attrValues sshKeys` for authorizedKeys; `tests/ssh.nix` + `tests/prod-boot.nix` VM-prove it; CI-coupled to this repo via the `consumer-compat` canary (evals its configs per push/PR + weekly) |
-| `pbx-artmann`                 | follows telephony | Server module on real `pbx.artmann.tech`; inlines the evo-x2 key (byte-identical to `sshKeys.lars-evo-x2`)                                                                       |
-| `SystemNix`                   | `master` @ `8c083ed` (floating) | Server module on `evo-x2` only; HM client module on darwin + NixOS homes (`platforms/common/programs/ssh-config.nix`); `rpi3-dns` uses plain `services.openssh` + `sshKeys` only |
+| `pbx-artmann`                 | follows telephony                  | Server module on real `pbx.artmann.tech`; inlines the evo-x2 key (byte-identical to `sshKeys.lars-evo-x2`)                                                                                                                                |
+| `SystemNix`                   | `master` @ `8c083ed` (floating)    | Server module on `evo-x2` only; HM client module on darwin + NixOS homes (`platforms/common/programs/ssh-config.nix`); `rpi3-dns` uses plain `services.openssh` + `sshKeys` only                                                          |
 
 All four NixOS configs were eval-verified to produce the full hardened profile (AEAD ciphers, PQ kex, ETM MACs, LoginGraceTime 30, banner, 0444 authorized_keys copy). At verification time telephony pinned `v0.1.3` and SystemNix exactly `v0.1.4`; both now lock the same `master` commit `8c083ed` (2026-09-21, after the v0.1.5 tag) per their `flake.lock` on 2026-12-01. Re-check the pins whenever AGENTS is touched after a release (the table is point-in-time).
 

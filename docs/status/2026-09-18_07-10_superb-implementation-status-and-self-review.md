@@ -15,16 +15,16 @@ pushed, and confirmed green on GitHub Actions (run 35309356690: `check`,
 `check-aarch64`, `consumer-compat`, `release-script`, `checks-summary` —
 all success; `consumer-compat` was its first-ever execution).
 
-| #   | What                                                                                                                                                                                                                                                                  | Commit                                                | Verification                                                                                                                                                                                                                          |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P1  | `PermitRootLogin` emission matrix (`no` / `prohibit-password` / `yes` over `allowRootLogin` × `passwordAuthentication`) + full option-description rewrite                                                                                                             | `9d56cbd`                                             | existing `nixos-root-login-disabled` check rebuilt green (default branch byte-identical); golden + VM untouched by design                                                                                                             |
-| P2  | `nixosRootLoginKeysEval` / `nixosRootLoginPasswordsEval` fixtures + `nixos-root-login-modes` family (2 assertions); FEATURES 21/22 counts; AGENTS count row                                                                                                           | `f066893`                                             | new check built green; **kill-switch proven** (expectation flipped → observed `FAIL: expected yes, got prohibit-password`); `docs-check-count` built green                                                                            |
-| P3  | README "Consumers & Versioning" + "Verify Your Wiring" sections; option-table + Security-Defaults matrix wording; AGENTS posture line                                                                                                                                 | `c2962a9` (daemon-named), described in `1b241f1` body | fmt green; `docs-option-inventory` + `docs-check-count` built green                                                                                                                                                                   |
-| P4  | `systems` literal in `flake.nix`; `nix-systems` input removed; lock node pruned (−16 lines); AGENTS dependencies + supported-systems notes                                                                                                                            | `f41ab67`                                             | fmt, statix, `--all-systems --no-build` all exit 0 (the eval gate rerun **unmasked** after I caught myself piping through `tail`); override-eval of telephony shows `Removed input 'nix-ssh-config/nix-systems'` — propagation proven |
-| P5  | `examples/server.nix`: `attrValues sshKeys` pattern + root-login matrix comment                                                                                                                                                                                       | `8be13e6`                                             | `examples-evaluate` + `docs-option-inventory` green                                                                                                                                                                                   |
-| P6  | CHANGELOG `[Unreleased]`: Changed / Added / Fixed                                                                                                                                                                                                                     | `a7007b8`                                             | fmt (CHANGELOG prettier-excluded) + strikethrough-balance script green                                                                                                                                                                |
-| P7  | `consumer-compat` CI canary (evals telephony `pbx` + `pbx-prod` against the checkout via `--override-input`; per push/PR + weekly cron; non-vacuity guard asserts a legal `PermitRootLogin` value without pinning the consumer's choice); wired into `checks-summary` | `346f4a7`                                             | actionlint clean; **full loop verified locally** — both hosts eval green and now resolve `prohibit-password`; first CI execution green on GitHub                                                                                      |
-| P8  | Final gates: fmt, statix, `--all-systems --no-build`, full `nix flake check` (VM build) — all bare exit 0; push `2566e1e..5eabd58` through the pre-push hook                                                                                                          | `5eabd58` (HEAD)                                      | `gh run watch --exit-status` → 0; all 5 jobs success                                                                                                                                                                                  |
+| #                                                                                     | What                                                                                                                                                                                                                                                                      | Commit                                                    | Verification                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~P1~~ done at `f066893`                                                              | ~~`PermitRootLogin` emission matrix (`no` / `prohibit-password` / `yes` over `allowRootLogin` × `passwordAuthentication`) + full option-description rewrite~~                                                                                                             | ~~`9d56cbd`~~                                             | ~~existing `nixos-root-login-disabled` check rebuilt green (default branch byte-identical); golden + VM untouched by design~~                                                                                                             |
+| ~~P2~~ done at `f066893`                                                              | ~~`nixosRootLoginKeysEval` / `nixosRootLoginPasswordsEval` fixtures + `nixos-root-login-modes` family (2 assertions); FEATURES 21/22 counts; AGENTS count row~~                                                                                                           | ~~`f066893`~~                                             | ~~new check built green; **kill-switch proven** (expectation flipped → observed `FAIL: expected yes, got prohibit-password`); `docs-check-count` built green~~                                                                            |
+| ~~P3~~ done — README "Consumers & Versioning" and "Verify Your Wiring" sections exist | ~~README "Consumers & Versioning" + "Verify Your Wiring" sections; option-table + Security-Defaults matrix wording; AGENTS posture line~~                                                                                                                                 | ~~`c2962a9` (daemon-named), described in `1b241f1` body~~ | ~~fmt green; `docs-option-inventory` + `docs-check-count` built green~~                                                                                                                                                                   |
+| ~~P4~~ done at `f41ab67`                                                              | ~~`systems` literal in `flake.nix`; `nix-systems` input removed; lock node pruned (−16 lines); AGENTS dependencies + supported-systems notes~~                                                                                                                            | ~~`f41ab67`~~                                             | ~~fmt, statix, `--all-systems --no-build` all exit 0 (the eval gate rerun **unmasked** after I caught myself piping through `tail`); override-eval of telephony shows `Removed input 'nix-ssh-config/nix-systems'` — propagation proven~~ |
+| ~~P5~~ done at `8be13e6`                                                              | ~~`examples/server.nix`: `attrValues sshKeys` pattern + root-login matrix comment~~                                                                                                                                                                                       | ~~`8be13e6`~~                                             | ~~`examples-evaluate` + `docs-option-inventory` green~~                                                                                                                                                                                   |
+| ~~P6~~ done — CHANGELOG v0.1.5 section                                                | ~~CHANGELOG `[Unreleased]`: Changed / Added / Fixed~~                                                                                                                                                                                                                     | ~~`a7007b8`~~                                             | ~~fmt (CHANGELOG prettier-excluded) + strikethrough-balance script green~~                                                                                                                                                                |
+| ~~P7~~ done at `346f4a7`                                                              | ~~`consumer-compat` CI canary (evals telephony `pbx` + `pbx-prod` against the checkout via `--override-input`; per push/PR + weekly cron; non-vacuity guard asserts a legal `PermitRootLogin` value without pinning the consumer's choice); wired into `checks-summary`~~ | ~~`346f4a7`~~                                             | ~~actionlint clean; **full loop verified locally** — both hosts eval green and now resolve `prohibit-password`; first CI execution green on GitHub~~                                                                                      |
+| ~~P8~~ done — pushed through the hook; CI run green per the row                       | ~~Final gates: fmt, statix, `--all-systems --no-build`, full `nix flake check` (VM build) — all bare exit 0; push `2566e1e..5eabd58` through the pre-push hook~~                                                                                                          | ~~`5eabd58` (HEAD)~~                                      | ~~`gh run watch --exit-status` → 0; all 5 jobs success~~                                                                                                                                                                                  |
 
 Also done, unplanned but necessary:
 
@@ -150,88 +150,88 @@ Design (judgment calls worth revisiting):
 
 **Correctness & guards**
 
-1. ⭐ Extend the path-rejection (`[^-/]`) to `docServerRefs` for symmetry
+1. ⭐ Extend the path-rejection (`[^-/]`) to `docServerRefs` for symmetry **→ routed to TODO_LIST Open items row 29**
    (+ kill-switch proof with a planted path).
-2. Kill-switch the second `nixos-root-login-modes` assertion (flip `"yes"`
+2. Kill-switch the second `nixos-root-login-modes` assertion (flip `"yes"` **→ routed to TODO_LIST Open items row 29**
    → observe failure → restore).
-3. ⭐ Guard AGENTS.md's count mention in `docs-check-count` (or drop the
+3. ⭐ Guard AGENTS.md's count mention in `docs-check-count` (or drop the **→ routed to TODO_LIST Open items row 39**
    number from AGENTS).
-4. VM test: add an `allowRootLogin = true` node; assert `sshd -T`
+4. VM test: add an `allowRootLogin = true` node; assert `sshd -T` **→ routed to TODO_LIST Open items row 27**
    `permitrootlogin prohibit-password` at runtime (matrix is currently
    eval-proven only).
-5. Canary: pin the matrix value for keys-only hosts OR derive the
+5. Canary: pin the matrix value for keys-only hosts OR derive the **→ routed to TODO_LIST Open items row 10**
    expected value from the consumer's own option eval (decouple from
    config choices while still catching regressions).
-6. Canary: enumerate hosts via `nix eval ...#nixosConfigurations --apply
+6. Canary: enumerate hosts via `nix eval ...#nixosConfigurations --apply **→ routed to TODO_LIST Open items row 10**
 builtins.attrNames` instead of hardcoding `pbx`/`pbx-prod`.
-7. ⭐ Sweep CONTRIBUTING.md + tests/README.md for stale root-login prose
-   (the two scan-set files I did not grep).
+7. ~~⭐ Sweep CONTRIBUTING.md + tests/README.md for stale root-login prose~~ done — swept 2026-12-01 — neither CONTRIBUTING nor `tests/README.md` carries root-login prose
+   ~~(the two scan-set files I did not grep).~~
 
 **Consumer debt (needs owner decision — see g)**
 
-8. Telephony: delete the now-obsolete "yes is really prohibit-password"
-   comments; rely on the module matrix.
-9. pbx-artmann: same comment cleanup; consider switching its inlined
+8. ~~Telephony: delete the now-obsolete "yes is really prohibit-password"~~ **Won't implement — downstream comment cleanup; not tracked here.**
+   ~~comments; rely on the module matrix.~~
+9. pbx-artmann: same comment cleanup; consider switching its inlined **→ routed to TODO_LIST Open items row 37**
    evo-x2 key (byte-identical to `sshKeys.lars-evo-x2`) to the flake
    output.
-10. SystemNix rpi3-dns: import `nixosModules.ssh` to kill the stock
+10. SystemNix rpi3-dns: import `nixosModules.ssh` to kill the stock **→ routed to TODO_LIST Open items row 38**
     `KbdInteractiveAuthentication` offer.
-11. SystemNix: pin `nix-ssh-config` to a tag or keep floating (canary now
+11. SystemNix: pin `nix-ssh-config` to a tag or keep floating (canary now **→ routed to ROADMAP Open questions (SystemNix pinning)**
     covers telephony, not SystemNix).
-12. All three consumers: next `nix flake update` prunes the transitive
-    `nix-ssh-config/nix-systems` node — no action needed, but lock diffs
-    will show it (don't be surprised).
+12. ~~All three consumers: next `nix flake update` prunes the transitive~~ done — both consumers lock `8c083ed`, after the input's removal
+    ~~`nix-ssh-config/nix-systems` node — no action needed, but lock diffs~~
+    ~~will show it (don't be surprised).~~
 
 **CI**
 
-13. ⭐ CONTRIBUTING: document the `consumer-compat` job + its local repro
+13. ⭐ CONTRIBUTING: document the `consumer-compat` job + its local repro **→ routed to TODO_LIST Open items row 11**
     one-liner (currently only in the workflow comment).
-14. Canary: also eval telephony's test VM configs (`tests/ssh.nix` hosts)
+14. Canary: also eval telephony's test VM configs (`tests/ssh.nix` hosts) **→ routed to ROADMAP theme 6 "CI & infrastructure" (canary: eval the consumer's test VM configs)**
     — they exercise different option paths than `pbx`.
-15. ⭐ README "Consumers & Versioning": mention that CI canaries a real
+15. ⭐ README "Consumers & Versioning": mention that CI canaries a real **→ routed to TODO_LIST Open items row 11**
     consumer per push (sells the pin policy).
-16. Consider `workflow_dispatch` input on the canary to eval an arbitrary
+16. Consider `workflow_dispatch` input on the canary to eval an arbitrary **→ routed to TODO_LIST Open items row 10**
     consumer ref (debug tool for red canaries).
 
 **Docs & housekeeping**
 
-17. ⭐ Annotate the plan file as executed (docs-health ANNOTATE).
-18. Harvest this report's (f) into TODO_LIST.md / ROADMAP.md (docs-health
-    HARVEST) — then archive this report per repo policy.
-19. ⭐ Collapse redundant matrix prose in README to point at the option
+17. ⭐ Annotate the plan file as executed (docs-health ANNOTATE). **→ routed to TODO_LIST Open items row 36**
+18. ~~Harvest this report's (f) into TODO_LIST.md / ROADMAP.md (docs-health~~ done (docs-health pass 2026-12-01)
+    ~~HARVEST) — then archive this report per repo policy.~~
+19. ⭐ Collapse redundant matrix prose in README to point at the option **→ routed to TODO_LIST Open items row 32**
     description (split-brain reduction).
-20. ⭐ AGENTS "Known consumers" table: note telephony is now CI-coupled
-    via the canary.
-21. ⭐ AGENTS: record the daemon-amend protocol lesson (verify HEAD
+20. ~~⭐ AGENTS "Known consumers" table: note telephony is now CI-coupled~~ done — the `AGENTS.md` consumer table names the canary (2026-12-01)
+    ~~via the canary.~~
+21. ⭐ AGENTS: record the daemon-amend protocol lesson (verify HEAD **→ routed to TODO_LIST Open items row 25**
     identity before amend).
 
 **Release**
 
-22. Cut v0.1.5 when the owner says go (`scripts/release.sh`; CHANGELOG
-    `[Unreleased]` is ready; compare-URL guard already exercised in CI).
-23. After release: verify the canary stays green against the tag (it
-    evals the default branch, so tag-only consumers aren't covered).
+22. ~~Cut v0.1.5 when the owner says go (`scripts/release.sh`; CHANGELOG~~ done at `7007044`
+    ~~`[Unreleased]` is ready; compare-URL guard already exercised in CI).~~
+23. ~~After release: verify the canary stays green against the tag (it~~ done — canary green on master `8c083ed` (post-tag, 2026-11-29); tag-only consumers are not covered, by design
+    ~~evals the default branch, so tag-only consumers aren't covered).~~
 
 **Library hardening (from the earlier consumer review, still open)**
 
-24. `PerSourceNetBlockSize`/penalty-related defaults: document the
+24. `PerSourceNetBlockSize`/penalty-related defaults: document the **→ routed to TODO_LIST Open items row 32**
     deferred-penalty behavior observed in VM transcripts (AGENTS has it;
     README doesn't).
-25. Consider an `allowRootLogin` + `kbdInteractiveAuthentication` (2FA
+25. Consider an `allowRootLogin` + `kbdInteractiveAuthentication` (2FA **→ routed to TODO_LIST Open items row 28**
     root) assertion — the option description promises `extraSettings`
     as the escape hatch; no check proves the override works.
-26. `extraSettings.PermitRootLogin` override check (escape-hatch proof).
-27. ⭐ Prove `docs-check-count` catches AGENTS drift if we keep both
+26. `extraSettings.PermitRootLogin` override check (escape-hatch proof). **→ routed to TODO_LIST Open items row 28**
+27. ⭐ Prove `docs-check-count` catches AGENTS drift if we keep both **→ routed to TODO_LIST Open items row 39**
     numbers (kill-switch the AGENTS line once guarded).
-28. Consider a `checks.x86_64-linux.hm-ssh-g-preview` equivalent for the
+28. Consider a `checks.x86_64-linux.hm-ssh-g-preview` equivalent for the **→ routed to ROADMAP theme 3 "Test depth" (◇ ideas bullet: prohibit-password variant golden)**
     server side (`sshd -T` golden already exists; add a
     `prohibit-password` variant golden for the matrix profile).
-29. Evaluate whether the pre-push hook's full VM gate should skip the VM
+29. Evaluate whether the pre-push hook's full VM gate should skip the VM **→ routed to ROADMAP theme 6 "CI & infrastructure" (VM cost watch: skip the VM for docs-only pushes)**
     when only docs changed (owner call; it's slow but safe).
-30. Roadmap: revisit ML-DSA (post-quantum signatures) watch cadence —
+30. Roadmap: revisit ML-DSA (post-quantum signatures) watch cadence — **→ routed to ROADMAP theme 4 "Post-quantum completion"**
     OpenSSH 10.5p1 still has none; note stands.
-31. ⭐ Add `docs/status/archived/` move for this report after harvest
-    (repo policy: status reports get archived).
+31. ~~⭐ Add `docs/status/archived/` move for this report after harvest~~ done (docs-health pass 2026-12-01)
+    ~~(repo policy: status reports get archived).~~
 
 Items 32–50 were considered and rejected as Verschlimmbesserung
 (`sshKeys.all`, flake-parts removal, renaming `ssh-config.*` now, canary

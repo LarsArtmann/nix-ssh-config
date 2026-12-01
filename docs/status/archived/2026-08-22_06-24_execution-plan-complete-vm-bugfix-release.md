@@ -78,7 +78,7 @@
 3. Wire dprint into treefmt config so `nix fmt` + CI enforce markdown
 4. CI status + latest-release badges in README
 5. Dependabot config for the pinned GitHub Actions
-6. `flake.lock` auto-update PR bot (weekly)
+6. ~~`flake.lock` auto-update PR bot (weekly)~~ done at `18833a6`
 7. Replace/augment magic-nix-cache with `actions/cache` fallback
 8. Publish a combined `checks` summary job (matrix of 2 jobs → 1 status)
 
