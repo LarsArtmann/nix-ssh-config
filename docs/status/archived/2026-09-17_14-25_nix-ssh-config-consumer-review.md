@@ -1,3 +1,7 @@
+> **Live remainder:** every §f item of this report is closed inline (struck with a
+> verdict or left bare with a `→ routed to …` arrow) by the 2026-12-01 docs-health pass;
+> the follow-ups it spawned live in TODO_LIST "Open items" rows 11, 37, 38; ROADMAP theme 4 and Open questions (SystemNix pinning).
+
 # Status Report: nix-ssh-config consumer review (telephony, pbx-artmann, SystemNix)
 
 **Date**: 2026-09-17 14:25 CEST

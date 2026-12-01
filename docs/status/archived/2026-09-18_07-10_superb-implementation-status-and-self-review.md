@@ -1,3 +1,7 @@
+> **Live remainder:** every §f item of this report is closed inline (struck with a
+> verdict or left bare with a `→ routed to …` arrow) by the 2026-12-01 docs-health pass;
+> the follow-ups it spawned live in TODO_LIST "Open items" rows 10, 11, 25-29, 32, 36-39; ROADMAP themes 3, 4, 6 and Open questions.
+
 # Status & Self-Review — SUPERB Implementation Session (2026-09-18)
 
 **Scope**: this session only — execution of the plan at

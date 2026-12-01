@@ -1,3 +1,7 @@
+> **Live remainder:** every §f item of this report is closed inline (struck with a
+> verdict or left bare with a `→ routed to …` arrow) by the 2026-12-01 docs-health pass;
+> the follow-ups it spawned live in TODO_LIST "Open items" rows 5, 25, 26; ROADMAP theme 6 (BuildFlow watch).
+
 # Status Report: BuildFlow treefmt Incident Fix + nix-checker False Positives
 
 - **Date**: 2026-09-18 08:14 CEST

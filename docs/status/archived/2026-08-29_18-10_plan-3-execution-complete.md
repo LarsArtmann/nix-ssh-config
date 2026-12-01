@@ -1,3 +1,7 @@
+> **Live remainder:** every §f item of this report is closed inline (struck with a
+> verdict or left bare with a `→ routed to …` arrow) by the 2026-12-01 docs-health pass;
+> the follow-ups it spawned live in TODO_LIST "Open items" rows 2, 8, 9, 28, 30; ROADMAP themes 2, 3, 4, 5, 6.
+
 # Plan 3 Execution Complete — v0.1.3 Shipped, Depth Added, One Real Bug Found
 
 **Date:** 2026-08-29 17:5x CEST

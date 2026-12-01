@@ -1,3 +1,7 @@
+> **Live remainder:** every §f item of this report is closed inline (struck with a
+> verdict or left bare with a `→ routed to …` arrow) by the 2026-12-01 docs-health pass;
+> the follow-ups it spawned live in TODO_LIST "Open items" rows 5, 15, 16, 18-25; ROADMAP themes 3-6 and Open questions.
+
 # Session Report: fastfetch login greeting (feature + brutal self-review)
 
 <!-- session metadata table (date, scope, HEAD, gate state, verdict): inventoried 2026-12-01, no action items, nothing to strike -->

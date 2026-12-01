@@ -1,3 +1,7 @@
+> **Live remainder:** every §f item of this report is closed inline (struck with a
+> verdict or left bare with a `→ routed to …` arrow) by the 2026-12-01 docs-health pass;
+> the follow-ups it spawned live in TODO_LIST "Open items" rows 2, 3, 8, 9, 12, 13, 14, 28, 29, 30, 32, 34, 35; ROADMAP themes 2-6 and Open questions.
+
 # Plan 3 Execution — Self-Review: What I Forgot, What Was Fucked Up, What To Improve
 
 **Date:** 2026-08-29 18:30 CEST
@@ -283,7 +287,7 @@ Everything in the prior report's §a stands; re-verified facts only:
 49. Add the PAM coupling to the compatibility matrix footnotes **→ routed to TODO_LIST Open items row 32**
     (README "OpenSSH Version Compatibility" — nixpkgs-coupled, not
     OpenSSH-coupled; placement needs thought).
-50. ~~Re-run the a–g status format after v0.1.4 ships to keep~~ done — report `docs/status/2026-09-17_11-20_v0.1.4-release-and-status.md`
+50. ~~Re-run the a–g status format after v0.1.4 ships to keep~~ done — report `docs/status/archived/2026-09-17_11-20_v0.1.4-release-and-status.md`
     ~~docs/status a point-in-time chain.~~
 
 ## g) THREE QUESTIONS (cannot answer myself)

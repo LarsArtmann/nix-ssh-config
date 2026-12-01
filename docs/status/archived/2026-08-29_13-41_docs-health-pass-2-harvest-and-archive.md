@@ -1,3 +1,7 @@
+> **Live remainder:** every §f item of this report is closed inline (struck with a
+> verdict or left bare with a `→ routed to …` arrow) by the 2026-12-01 docs-health pass;
+> the follow-ups it spawned live in TODO_LIST "Open items" rows 2, 8, 14, 30; ROADMAP themes 1, 2, 4, 5, 6.
+
 # Status Report — Docs-Health Pass 2: Audit, Harvest, Annotate, Archive
 
 **Session:** 2026-08-29, ~13:00–13:41 CEST

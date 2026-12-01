@@ -1,3 +1,7 @@
+> **Live remainder:** every §f item of this report is closed inline (struck with a
+> verdict or left bare with a `→ routed to …` arrow) by the 2026-12-01 docs-health pass;
+> the follow-ups it spawned live in TODO_LIST "Open items" rows 2, 3, 8, 14, 30; ROADMAP themes 1-6 and Open questions.
+
 # Plan 2 Execution — Full Status Report (2026-08-29 16:12 CEST)
 
 **Session scope:** executed the entire Pareto execution plan 2

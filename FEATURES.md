@@ -46,10 +46,10 @@
 
 | Feature                                        | Status                | Notes                                                          |
 | ---------------------------------------------- | --------------------- | -------------------------------------------------------------- |
-| Post-quantum KEX (ML-KEM hybrid first)         | 🟢 `FULLY_FUNCTIONAL` | `modules/shared/crypto.nix:4-9`; used by both modules          |
-| AEAD-only ciphers                              | 🟢 `FULLY_FUNCTIONAL` | `modules/shared/crypto.nix:11-15`                              |
-| Encrypt-then-MAC MACs only                     | 🟢 `FULLY_FUNCTIONAL` | `modules/shared/crypto.nix:17-21`                              |
-| Modern host key algorithms (Ed25519, RSA-SHA2) | 🟢 `FULLY_FUNCTIONAL` | `modules/shared/crypto.nix:23-28`                              |
+| Post-quantum KEX (ML-KEM hybrid first)         | 🟢 `FULLY_FUNCTIONAL` | `modules/shared/crypto.nix:5-11`; used by both modules         |
+| AEAD-only ciphers                              | 🟢 `FULLY_FUNCTIONAL` | `modules/shared/crypto.nix:13-17`                              |
+| Encrypt-then-MAC MACs only                     | 🟢 `FULLY_FUNCTIONAL` | `modules/shared/crypto.nix:19-23`                              |
+| Modern host key algorithms (Ed25519, RSA-SHA2) | 🟢 `FULLY_FUNCTIONAL` | `modules/shared/crypto.nix:25-30`                              |
 | ML-DSA post-quantum signatures                 | ⚪ `PLANNED`          | No OpenSSH implementation exists; watch upstream (see ROADMAP) |
 
 ## Flake & CI

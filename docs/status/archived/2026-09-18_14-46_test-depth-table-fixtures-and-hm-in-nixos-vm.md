@@ -1,3 +1,7 @@
+> **Live remainder:** every §f item of this report is closed inline (struck with a
+> verdict or left bare with a `→ routed to …` arrow) by the 2026-12-01 docs-health pass;
+> the follow-ups it spawned live in TODO_LIST "Open items" rows 12, 26, 29, 31; ROADMAP themes 3 and 6.
+
 # Status Report: Test-Depth Double Execution — Table Fixtures + HM-in-NixOS VM
 
 - **Date**: 2026-09-18 14:46 CEST (implementation window ~09:45-10:10 CEST)
