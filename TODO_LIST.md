@@ -66,19 +66,22 @@ kill-switch tested; see CHANGELOG.
 
 Executed 2026-12-01: `statix check` wired into CI (check + aarch64 jobs) ·
 README "Fastfetch Login Greeting" subsection + `examples/server.nix` opt-out
-
-- security rationale · fish wording fix (module option description, module
-  comment, AGENTS gotcha) · ANSI-strip assertion kill-switched (a removed
-  strip goes red on the colorized greeting) · `loginShellInit` merge-
-  composition check (consumer init + module hook both run; kill-switched) ·
-  `nixos-fastfetch-fish` transport check (foreign-env + babelfish modes;
-  kill-switched) · real-pty **zsh** greeting subtest (kill-switched via a
-  disabled zsh) · once-per-session marker subtest — its kill-switch exposed
-  that the negative assertions were vacuous against colorized output (raw
-  "OS:" never appears), fixed by stripping before every negative assert ·
-  `tests/README.md` VM runbook. Rows 5/15/16/17/19/20/22 removed (done),
-  row 18 declined (see Resolved decisions), row 21 narrowed to the fish
-  runtime-proof remainder.
+and security rationale · fish wording fix (module option description, module
+comment, AGENTS gotcha) · ANSI-strip assertion kill-switched (a removed
+strip goes red on the colorized greeting) · `loginShellInit` merge-
+composition check (consumer init + module hook both run; kill-switched) ·
+`nixos-fastfetch-fish` transport check (foreign-env + babelfish modes;
+kill-switched) · real-pty **zsh** greeting subtest (kill-switched via a
+disabled zsh) · once-per-session marker subtest — its kill-switch exposed
+that the negative assertions were vacuous against colorized output (raw
+"OS:" never appears), fixed by stripping before every negative assert —
+and a PRE/POST env probe proved sshd runs `-tt` forced commands through
+a login-ish shell (the greeting fires BEFORE the forced command), so the
+marker proof was redesigned as nested login shells (exactly one
+greeting) ·
+`tests/README.md` VM runbook. Rows 5/15/16/17/19/20/22 removed (done),
+row 18 declined (see Resolved decisions), row 21 narrowed to the fish
+runtime-proof remainder.
 
 ## Resolved decisions
 

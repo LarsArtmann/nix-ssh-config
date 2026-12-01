@@ -37,14 +37,14 @@ sync._
 
 ## b) Kill-switch matrix (every new assertion proven able to fail)
 
-| # | Sabotage | Target | Result |
-| - | -------- | ------ | ------ |
-| 1 | `command -v fastfetch-KILL-SWITCH` | VM greeting | Run A: red exactly at "fastfetch greets interactive SSH logins when installed" (`fastfetch did not greet the login`) — fish check stays green (grep prefix matches, expected) |
-| 2 | `false # FISH-KILL-SWITCH` replaces the guard clause | fish check + eval guard row | both red: greps fail; guard row `[true,true,true,false]` |
-| 3 | `programs.zsh.enable = false` (`ZSH-KILL-SWITCH`) | zsh subtest | Run B: red at "zsh forced-TTY login failed (status 127)"; bash greet passed en route (positive control) |
-| 4 | ANSI-strip removed (`STRIP-KILL-SWITCH`) | greeting assertion | Run D: red with the raw colorized label visible in the failure output (`ESC[1mESC[36mOS ESC[m:`) — the strip is load-bearing |
-| 5 | `fastfetchOnLogin = false` in the merge fixture (`MERGE-KILL-SWITCH`) | merge row | `nixos-fastfetch-login` red listing only the merge row (`expected true, got false`) |
-| 6 | marker `-z` check → `true` (`MARKER-KILL-SWITCH`) | marker subtest | Run C′ (after c-1 fix): red exactly at the marker subtest, "expected exactly one greeting per session, got 3" |
+| #   | Sabotage                                                              | Target                      | Result                                                                                                                                                                        |
+| --- | --------------------------------------------------------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `command -v fastfetch-KILL-SWITCH`                                    | VM greeting                 | Run A: red exactly at "fastfetch greets interactive SSH logins when installed" (`fastfetch did not greet the login`) — fish check stays green (grep prefix matches, expected) |
+| 2   | `false # FISH-KILL-SWITCH` replaces the guard clause                  | fish check + eval guard row | both red: greps fail; guard row `[true,true,true,false]`                                                                                                                      |
+| 3   | `programs.zsh.enable = false` (`ZSH-KILL-SWITCH`)                     | zsh subtest                 | Run B: red at "zsh forced-TTY login failed (status 127)"; bash greet passed en route (positive control)                                                                       |
+| 4   | ANSI-strip removed (`STRIP-KILL-SWITCH`)                              | greeting assertion          | Run D: red with the raw colorized label visible in the failure output (`ESC[1mESC[36mOS ESC[m:`) — the strip is load-bearing                                                  |
+| 5   | `fastfetchOnLogin = false` in the merge fixture (`MERGE-KILL-SWITCH`) | merge row                   | `nixos-fastfetch-login` red listing only the merge row (`expected true, got false`)                                                                                           |
+| 6   | marker `-z` check → `true` (`MARKER-KILL-SWITCH`)                     | marker subtest              | Run C′ (after c-1 fix): red exactly at the marker subtest, "expected exactly one greeting per session, got 3"                                                                 |
 
 All sabotages restored byte-exact after each run (`grep KILL-SWITCH` = 0).
 One extra VM run (C3) was killed as a host-load hang (load average 146,
