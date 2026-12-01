@@ -55,9 +55,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `environment.loginShellInit` coexists with the module hook
   (`types.lines` concatenation) — neither silently wins
 - VM subtests: the greeting also fires through a real-pty **zsh**
-  login (`/etc/zprofile` → `/etc/profile` path), and a pre-set
-  `SSH_FASTFETCH_SHOWN=1` suppresses it — the once-per-session
-  marker is runtime-proven, not just asserted
+  login (`/etc/zprofile` → `/etc/profile` path), and a nested-login-
+  shell subtest proves once-per-session (the wrapper greets once and
+  exports `SSH_FASTFETCH_SHOWN`; nested login shells inherit it —
+  exactly one greeting, over-greeting caught red with the marker check
+  killed). Discovered en route: sshd runs `-tt` forced commands
+  through a login-ish shell, so the greeting fires before the forced
+  command — a preset marker inside the command string cannot work
+  (env-probe proven)
 
 ## [v0.1.5] - 2026-09-21
 

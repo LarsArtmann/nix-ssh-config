@@ -35,3 +35,7 @@ Pitfalls learned the hard way:
   remote pty, and that stdin never EOFs - every un-redirected `-tt`
   form stalls until the driver timeout, regardless of the remote
   command. Detach stdin: `ssh -tt host cmd </dev/null`.
+- `-tt` forced commands run through a login-ish shell: `/etc/profile`
+  executes BEFORE the forced command (a hook there fires first, and env
+  presets inside the command string cannot suppress it). Plain
+  non-pty commands stay non-login and silent.
