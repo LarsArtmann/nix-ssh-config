@@ -189,6 +189,37 @@
         }
       ];
 
+      # Composition: a consumer's own environment.loginShellInit must
+      # coexist with the module's hook (types.lines concatenates same-
+      # priority definitions), not silently override or be overridden by
+      # it.
+      nixosLoginHookMergeEval = mkNixosEval [
+        {
+          services.ssh-server.enable = true;
+          environment.loginShellInit = "echo consumer-init";
+        }
+      ];
+
+      # fish consumes environment.loginShellInit through its own transport
+      # layer, in two modes: by default the raw POSIX text lands in
+      # /etc/fish/foreign-env/loginShellInit (executed via the foreign-env
+      # shim), while programs.fish.useBabelfish has nixpkgs translate it at
+      # build time into /etc/fish/loginShellInit.fish. Both generated files
+      # must carry the hook, or fish users silently lose the greeting.
+      fishForeignEnvEval = mkNixosEval [
+        {
+          services.ssh-server.enable = true;
+          programs.fish.enable = true;
+        }
+      ];
+      fishBabelfishEval = mkNixosEval [
+        {
+          services.ssh-server.enable = true;
+          programs.fish.enable = true;
+          programs.fish.useBabelfish = true;
+        }
+      ];
+
       # Port property evals: types.port is 0–65535, so out-of-range values
       # must make the config throw at eval time — both on the top-level
       # port option and on the listenAddresses sub-module's port field.
@@ -1042,7 +1073,28 @@
             actual = nixosFastfetchOffEval.config.environment.loginShellInit;
             expected = "";
           }
+          {
+            name = "hook merges with a consumer's own loginShellInit (both run)";
+            actual =
+              let
+                merged = nixosLoginHookMergeEval.config.environment.loginShellInit;
+              in
+              lib.hasInfix "consumer-init" merged && lib.hasInfix "fastfetch" merged;
+            expected = true;
+          }
         ];
+
+        # The fish transport for environment.loginShellInit: both module
+        # modes must carry the hook. Building the babelfish file also
+        # proves the hook's POSIX sh actually translates (babelfish keeps
+        # `command -v fastfetch` verbatim - verified against nixpkgs'
+        # babelfish); a nixpkgs change that drops either transport goes
+        # red here instead of silently un-greeting fish users.
+        nixos-fastfetch-fish = pkgs.runCommand "nixos-fastfetch-fish" { } ''
+          grep -q 'command -v fastfetch' ${fishForeignEnvEval.config.environment.etc."fish/foreign-env/loginShellInit".source}
+          grep -q 'command -v fastfetch' ${fishBabelfishEval.config.environment.etc."fish/loginShellInit.fish".source}
+          echo ok > $out
+        '';
 
         # Port property tests: out-of-range ports must be rejected at
         # eval time, on every option that carries a port (top-level port,
@@ -1174,6 +1226,10 @@
                   pkgs.openssh
                   pkgs.fastfetch
                 ];
+                # zsh gets runtime proof as the second login-shell consumer
+                # of the hook (via /etc/zprofile): the greeting must not be
+                # bash-specific.
+                programs.zsh.enable = true;
                 system.stateVersion = "25.05";
               };
 
@@ -1439,6 +1495,32 @@
                 # "OS:" never appears — strip ANSI escapes first.
                 clean = re.compile(r"\x1b\[[0-9;]*m").sub("", output)
                 assert "OS:" in clean, f"fastfetch did not greet the login: {output}"
+
+                # zsh is a login shell via -l (reads /etc/zprofile, which
+                # sources /etc/profile): same real-pty path, different
+                # shell - the greeting must not be bash-specific.
+                status, output = client.execute(
+                    "ssh -i /root/test-key"
+                    + ssh_flags
+                    + " -tt testuser@server 'zsh -lc true' </dev/null 2>&1"
+                )
+                assert status == 0, f"zsh forced-TTY login failed (status {status}): {output}"
+                clean_zsh = re.compile(r"\x1b\[[0-9;]*m").sub("", output)
+                assert "OS:" in clean_zsh, f"fastfetch did not greet the zsh login: {output}"
+
+            # The once-per-session marker: a pre-set SSH_FASTFETCH_SHOWN
+            # must suppress the greeting (the exported marker is how su
+            # and tmux panes stay silent without re-running sshd's env).
+            with subtest("session marker suppresses a repeat greeting"):
+                status, output = client.execute(
+                    "ssh -i /root/test-key"
+                    + ssh_flags
+                    + " -tt testuser@server 'SSH_FASTFETCH_SHOWN=1 bash -lc true' </dev/null 2>&1"
+                )
+                assert status == 0, f"marker login failed (status {status}): {output}"
+                assert "OS:" not in output, (
+                    f"fastfetch ignored the session marker: {output}"
+                )
 
             # The guards must keep non-interactive ssh commands and local
             # (non-SSH) login shells silent — scp/rsync/systemd output
