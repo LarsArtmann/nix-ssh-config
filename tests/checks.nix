@@ -1494,7 +1494,11 @@
                     + " -tt testuser@server 'bash -lc true' </dev/null 2>&1"
                 )
                 assert status == 0, f"forced-TTY login failed (status {status}): {output}"
-                assert "OS:" in output, f"fastfetch did not greet the login: {output}" # STRIP-KILL-SWITCH
+                # With a real pty, fastfetch sees a TTY and colorizes its
+                # labels (ESC[36mOS ESC[0m:), so the literal substring
+                # "OS:" never appears — strip ANSI escapes first.
+                clean = re.compile(r"\x1b\[[0-9;]*m").sub("", output)
+                assert "OS:" in clean, f"fastfetch did not greet the login: {output}"
 
                 # zsh is a login shell via -l (reads /etc/zprofile, which
                 # sources /etc/profile): same real-pty path, different
