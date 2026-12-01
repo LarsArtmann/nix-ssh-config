@@ -195,7 +195,10 @@
       # it.
       nixosLoginHookMergeEval = mkNixosEval [
         {
-          services.ssh-server.enable = true;
+          services.ssh-server = {
+            enable = true;
+            fastfetchOnLogin = false; # MERGE-KILL-SWITCH
+          };
           environment.loginShellInit = "echo consumer-init";
         }
       ];
