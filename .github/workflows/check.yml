@@ -39,6 +39,9 @@ jobs:
           set -o pipefail
           nix flake check 2>&1 | tee /tmp/check-x86_64.log
       - run: nix fmt -- --fail-on-change
+      # Nix anti-pattern lint: catches the classes treefmt cannot see.
+      # Kept clean locally, so CI can enforce it.
+      - run: nix run nixpkgs#statix -- check
       - name: Check markdown links
         env:
           # Avoids api.github.com rate limits (429s) during link resolution.
@@ -73,6 +76,7 @@ jobs:
       - run: nix flake check --all-systems --no-build
       - run: nix flake check
       - run: nix fmt -- --fail-on-change
+      - run: nix run nixpkgs#statix -- check
 
   consumer-compat:
     # Canary against a real downstream consumer: evals the public

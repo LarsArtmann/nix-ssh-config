@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **fish login-greeting wording corrected** in the `fastfetchOnLogin`
+  option description, module comment and AGENTS.md: fish consumes
+  `environment.loginShellInit` through its foreign-env shim by default
+  (raw POSIX text in `fish/foreign-env/loginShellInit`);
+  `programs.fish.useBabelfish = true` swaps that for a build-time
+  babelfish translation (`fish/loginShellInit.fish`). The shipped
+  "babelfish-translated" phrasing described only the non-default mode
 - **VM test boot race hardened**: the client node now waits for a default
   route before its first client→server contact (`start_all()` does not
   guarantee every node finished booting; the `kbd-server` subtest already
@@ -32,6 +39,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   this repo's treefmt (nixfmt + prettier) disagree on Markdown table
   padding and YAML quote style, so each BuildFlow run flipped the same
   files back and forth (2026-12-01)
+- `nixos-fastfetch-fish` check: both fish transports
+  (`fish/foreign-env/loginShellInit` raw POSIX, build-time
+  babelfish-translated `fish/loginShellInit.fish`) must carry the
+  greeting hook; building the babelfish file also proves the hook's
+  POSIX sh translates
+- `nixos-fastfetch-login` merge row: a consumer's own
+  `environment.loginShellInit` coexists with the module hook
+  (`types.lines` concatenation) — neither silently wins
+- VM subtests: the greeting also fires through a real-pty **zsh**
+  login (`/etc/zprofile` → `/etc/profile` path), and a pre-set
+  `SSH_FASTFETCH_SHOWN=1` suppresses it — the once-per-session
+  marker is runtime-proven, not just asserted
 
 ## [v0.1.5] - 2026-09-21
 

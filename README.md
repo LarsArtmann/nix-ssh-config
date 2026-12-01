@@ -348,11 +348,39 @@ without which upstream nixpkgs would deny every prompt:
 - X11 and TCP forwarding disabled
 - Verbose logging
 - Legal banner displayed
-- Optional fastfetch greeting on interactive SSH logins (default on, but a
-  no-op until fastfetch is installed on the host; runs via the login-shell
-  hook only — never for scp, sftp subsystems, remote commands, local
-  logins or scheduled jobs; set `services.ssh-server.fastfetchOnLogin =
-false` to opt out)
+- Fastfetch greeting on interactive SSH logins (default on; see
+  [Fastfetch Login Greeting](#fastfetch-login-greeting))
+
+#### Fastfetch Login Greeting
+
+Interactive SSH logins are greeted with a system information summary —
+but only when `fastfetch` is installed on the host, so the option is
+safe to leave on everywhere:
+
+```nix
+environment.systemPackages = [ pkgs.fastfetch ];
+```
+
+Mechanics: the greeting runs from `environment.loginShellInit`, the one
+hook bash (`/etc/profile`), zsh (`/etc/zprofile`) and fish all execute
+for login shells (fish via its foreign-env shim by default, or a
+babelfish translation when `programs.fish.useBabelfish` is set). Four
+guards keep everything that is not an interactive SSH login silent:
+
+- `SSH_CONNECTION` — it really is an SSH session (local logins never
+  greet)
+- `SSH_TTY` — an interactive session with a terminal (scp, sftp
+  subsystems, remote commands and scheduled jobs never greet)
+- `SSH_FASTFETCH_SHOWN` — once per session (the exported marker
+  survives `su` and tmux panes)
+- `command -v fastfetch` — the installed binary (without it the hook is
+  a no-op)
+
+Opt out with `services.ssh-server.fastfetchOnLogin = false` — the hook
+disappears from the system entirely. Rationale: the greeting leaks
+nothing an authenticated shell could not read anyway, and it never runs
+for unauthenticated connections — it is a login-shell hook, not an sshd
+feature.
 
 ### Client Defaults
 

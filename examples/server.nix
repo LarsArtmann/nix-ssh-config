@@ -41,6 +41,9 @@
     # port = 22;
     # bannerText = null;  # disable the legal banner
 
+    # fastfetchOnLogin = false;  # no fastfetch greeting on SSH logins
+    # (on by default; a no-op until fastfetch is installed on the host)
+
     # PAM-backed two-factor auth? keyboard-interactive follows
     # passwordAuthentication by default; opt in explicitly:
     # kbdInteractiveAuthentication = true;
