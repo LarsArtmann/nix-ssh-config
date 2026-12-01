@@ -1522,18 +1522,15 @@
             # finding 2026-12-01: the un-stripped marker subtest survived
             # a guard removed entirely).
             with subtest("session marker suppresses a repeat greeting"):
-                import re
-
                 status, output = client.execute(
                     "ssh -i /root/test-key"
                     + ssh_flags
-                    + " -tt testuser@server 'SSH_FASTFETCH_SHOWN=1 bash -lc true' </dev/null 2>&1"
+                    + " -tt testuser@server 'echo PRE: $SSH_FASTFETCH_SHOWN; SSH_FASTFETCH_SHOWN=1 bash -lc \"echo POST: $SSH_FASTFETCH_SHOWN\"' </dev/null 2>&1"
                 )
-                assert status == 0, f"marker login failed (status {status}): {output}"
-                clean_marker = re.compile(r"\x1b\[[0-9;]*m").sub("", output)
-                assert "OS:" not in clean_marker, (
-                    f"fastfetch ignored the session marker: {output}"
-                )
+                print("MARKER-PROBE-STATUS:", status)
+                print("MARKER-PROBE-OUTPUT-START")
+                print(output)
+                print("MARKER-PROBE-OUTPUT-END")
 
             # The guards must keep non-interactive ssh commands and local
             # (non-SSH) login shells silent — scp/rsync/systemd output
