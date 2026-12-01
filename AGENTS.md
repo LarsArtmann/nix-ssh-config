@@ -128,6 +128,12 @@ Local builds may show `unable to download 'https://cache.home.lan/monitor365/...
 
 ---
 
+### BuildFlow `dprint-format` fights treefmt over Markdown and YAML (skip is deliberate)
+
+BuildFlow's `dprint-format` step (markdown + pretty-yaml plugins) is not the same formatter as this repo's `nix fmt` (treefmt: nixfmt + prettier, which is also the CI `format` gate and the pre-push hook). dprint rewrites Markdown table padding (`| # |` → `| #   |`) and YAML quote style (`'*'` → `"*"`); treefmt/prettier rewrites them back. Each `buildflow --fix` followed by a push flipped the same ~22 files (2026-12-01: a BuildFlow run was auto-committed, the pre-push treefmt gate then failed on that diff and blocked the push, and `git sync` left a `Git Town WIP` stash). `.buildflow.yml` therefore skips `dprint-format` whole, same mechanism and reason as `nix-checker`: **treefmt is the only formatter here**. Do not run `dprint` by hand in this repo, and do not un-skip unless dprint's output is made byte-identical to prettier's.
+
+---
+
 ## Conventions
 
 - **Option namespaces**: client options live under `ssh-config.*` (hyphen, not dots — a known deviation from Nix convention; deferred to a hypothetical v2.0). Server options live under `services.ssh-server.*`.
@@ -161,15 +167,15 @@ Public keys are tracked in `ssh-keys/*.pub`; private keys are gitignored. The `s
 
 ---
 
-## Known consumers (verified 2026-09-17)
+## Known consumers (eval-verified 2026-09-17; pins re-checked 2026-12-01)
 
 | Consumer                      | Pin               | Usage                                                                                                                                                                            |
 | ----------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `nix-international-telephony` | `v0.1.3` tag      | Server module on `pbx` (VM) + `pbx-prod`; `attrValues sshKeys` for authorizedKeys; `tests/ssh.nix` + `tests/prod-boot.nix` VM-prove it                                           |
+| `nix-international-telephony` | `master` @ `8c083ed` (post-v0.1.5) | Server module on `pbx` (VM) + `pbx-prod`; `attrValues sshKeys` for authorizedKeys; `tests/ssh.nix` + `tests/prod-boot.nix` VM-prove it; CI-coupled to this repo via the `consumer-compat` canary (evals its configs per push/PR + weekly) |
 | `pbx-artmann`                 | follows telephony | Server module on real `pbx.artmann.tech`; inlines the evo-x2 key (byte-identical to `sshKeys.lars-evo-x2`)                                                                       |
-| `SystemNix`                   | floating ref      | Server module on `evo-x2` only; HM client module on darwin + NixOS homes (`platforms/common/programs/ssh-config.nix`); `rpi3-dns` uses plain `services.openssh` + `sshKeys` only |
+| `SystemNix`                   | `master` @ `8c083ed` (floating) | Server module on `evo-x2` only; HM client module on darwin + NixOS homes (`platforms/common/programs/ssh-config.nix`); `rpi3-dns` uses plain `services.openssh` + `sshKeys` only |
 
-All four NixOS configs were eval-verified to produce the full hardened profile (AEAD ciphers, PQ kex, ETM MACs, LoginGraceTime 30, banner, 0444 authorized_keys copy). SystemNix was locked to exactly v0.1.4 at verification time.
+All four NixOS configs were eval-verified to produce the full hardened profile (AEAD ciphers, PQ kex, ETM MACs, LoginGraceTime 30, banner, 0444 authorized_keys copy). At verification time telephony pinned `v0.1.3` and SystemNix exactly `v0.1.4`; both now lock the same `master` commit `8c083ed` (2026-09-21, after the v0.1.5 tag) per their `flake.lock` on 2026-12-01. Re-check the pins whenever AGENTS is touched after a release (the table is point-in-time).
 
 ## Dependencies
 

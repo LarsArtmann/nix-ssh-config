@@ -41,10 +41,10 @@ Raw ideas:
   two `/etc` files, all of which nixos-generate-config leaves alone; no fight
   observed in any consumer (2026-08-29). Reopen only if a consumer reports
   generated hardware-configuration interference.
-- Retire downstream workarounds once a tagged release ships them: after v0.1.2,
-  drop `nix-international-telephony`'s now-redundant
-  `extraSettings.KbdInteractiveAuthentication = false` workaround and its
-  duplicated docs claims
+- ~~Retire downstream workarounds once a tagged release ships them~~ telephony
+  done (its `extraSettings.KbdInteractiveAuthentication` workaround is gone
+  from every `.nix` file, verified 2026-12-01); pbx-artmann still carries the
+  belt-and-braces line — TODO_LIST "Open items" row 37
 
 ### 3. Test depth
 
@@ -76,6 +76,17 @@ keyboard-interactive` under `sshpass` with a known-wrong password and
   adopted ahead of the "next host-level option" trigger: isolation
   rows asserted by full-block equality in `tests/checks.nix`
   (`hostFixtures`)
+- `hmBlock` representation-drift watch: re-verify the `.data` unwrap (and the
+  `header`-in-data pin) after every Home Manager lock refresh; also watch
+  HM's `matchBlocks`/`enableDefaultConfig` deprecation window (the eval
+  fixtures use `settings` natively and may start warning)
+- ◇ Data-driven per-node boot-wait table for the VM test (generalize the
+  kbd-server `wait_for_unit` and the client route-wait lessons); named
+  Python helpers refactor if the subtest list keeps growing; a
+  `prohibit-password` variant `sshd -T` golden for the matrix profile;
+  golden auto-regen mode behind a label; a crypto property test that no
+  algorithm appears twice in the rendered `sshd -T` lists; table-pattern
+  uniformity for the NixOS-side eval fixtures
 
 ### 4. Post-quantum completion
 
@@ -94,6 +105,10 @@ Raw ideas:
 - Re-evaluate the algorithm lists whenever OpenSSH deprecates entries (the
   single source of truth in `modules/shared/crypto.nix` makes this a one-file
   change)
+- Track the sntrup IANA vs `@openssh.com` dual name
+  (`sntrup761x25519-sha512` and its `@openssh.com` alias both live in
+  `modules/shared/crypto.nix`) until nixpkgs drops one — an input to the
+  quarterly matrix procedure
 
 **Quarterly matrix re-verification procedure** (owner: maintainer;
 next due 2026-12-01, then quarterly):
@@ -131,21 +146,24 @@ lock) · _2026-12-01 due_.
 Raw ideas for options/features, most needing only a design pass before they
 become bounded TODO_LIST rows:
 
-- `UsePAM` passthrough option (`null`/`bool`; nixpkgs supports `null` since
-  2025-12) for OpenSSH builds without PAM
-- `AuthenticationMethods` option for real chained 2FA
-  (`publickey,keyboard-interactive`) — natural companion to the
-  `kbdInteractiveAuthentication` option
-- `services.ssh-server.listenAddresses`
-- Host `match` blocks (`ssh-config.hosts.*.match`)
-- Host `certificateFile` (host certificates)
-- `knownHosts` passthrough (`programs.ssh.knownHosts`)
-- Client keepalive/`ControlMaster`/`UpdateHostKeys` as options instead of
-  hardcoded values
-- `PerSourcePenalties` / `MaxStartups` hardened defaults decisions
-- ~~`LoginGraceTime` explicit default + doc (upstream 120s + jitter since 9.9)~~ done in v0.1.3 work (2026-08-29): module pins 30s; documented in README
-- `sntrup761x25519-sha512` IANA alias alongside the `@openssh.com` name
-  (OpenSSH 9.9+)
+- ~~`UsePAM` passthrough option~~ done (`usePam`, v0.1.3 work) ·
+  ~~`AuthenticationMethods` option~~ done (v0.1.3 work) ·
+  ~~`services.ssh-server.listenAddresses`~~ done (v0.1.3 work) ·
+  ~~Host `certificateFile`~~ done (`be698ea`) ·
+  ~~Client keepalive/`ControlMaster`/`UpdateHostKeys` as options~~ done
+  (`controlMaster`, `updateHostKeys` host options) ·
+  ~~`PerSourcePenalties` / `MaxStartups` hardened defaults~~ done (explicit
+  defaults, snapshot-guarded) · ~~`sntrup761x25519-sha512` IANA alias~~
+  done (`8867c43`)
+- Host `match` blocks (`ssh-config.hosts.*.match`) — designed in
+  `docs/designs/host-match-blocks.md`, not implemented
+- `AuthorizedPrincipalsFile` option (one option + tests); per-user
+  authorized keys as a first-class option (the example shows the
+  `users.users.<name>.openssh.authorizedKeys.keys` pattern today)
+- `nixosConfigurations`-style example host output for copy-paste consumers
+  (needs a design line first)
+- ◇ fastfetch presentation/preset options (preset, args, minimal theme) for
+  the login greeting — only if the look ever matters
 
 ### 6. CI & infrastructure
 
@@ -170,6 +188,33 @@ Raw ideas:
 - age / sops identity guide: OUTLINED (2026-08-29) —
   `docs/designs/sops-identities-guide-outline.md` (scope frozen: guide +
   example, no module option; per-host placement decision tree inside)
+- BuildFlow watch: re-check upstream for a per-rule findings suppression key
+  before un-skipping `nix-checker` or `dprint-format` in `.buildflow.yml`
+  (whole-tool skip is the only mechanism; `dprint-format` skipped at
+  `c3f00be` after the 2026-12-01 formatter incident); file the
+  port-collision false-positive issue upstream (client `port` options are
+  not binders; VM test ports live in isolated namespaces); consider
+  `deadnix` parity with the consumers' pre-commit sets; a negative control
+  for the format gate
+- Release-tooling hardening family: `scripts/verify-release.sh` (release
+  exists, isLatest, non-empty body, compare links resolve) wired on
+  `release` events; a synthetic new-version path for the `release-script`
+  CI job; a `tags: ['v*']` trigger decision; a CHANGELOG lint (every
+  `Fixed` entry names its guard; dates never in the future); `release.sh`
+  asserting `[Unreleased]` is empty before tagging; `bats` tests for the
+  refusal paths; a release-runbook appendix in CONTRIBUTING
+- Upstream contributions: nixpkgs docs candidates for the `settings`
+  freeform-vs-option split (lists vs pre-joined strings) and the
+  `listenAddresses` `atom` type surprise; an HM docs note that a `settings`
+  block's `.data` carries its `header` line
+- Canary: also eval the consumer's test VM configs (`tests/ssh.nix` hosts)
+  — they exercise different option paths than the production hosts;
+  single-source the pre-push hook content with the CI gate list
+- VM cost watch: measure the `check` job duration after the HM client node
+  and the kbd-server node; if the VM test passes ~6 min in CI, split the
+  suite (`nixos-vm-sshd` vs a separate HM-client VM check). Also consider a
+  separate fast `--all-systems --no-build` eval job for quicker feedback,
+  and skipping the VM in the pre-push hook for docs-only changes
 - ~~`nix flake update` cadence decision (inputs move on nixos-unstable)~~ decided 2026-08-29: the weekly GitHub workflow (`.github/workflows/update-flake-lock.yml`) opens a labeled PR every Monday; merge only with green checks. Security-relevant consumers pin release tags (see nix-internatial-telephony's `v0.1.2` pin) rather than chasing branches
 
 ## Non-goals
@@ -193,14 +238,22 @@ Settled: the "keep or remove the `home-manager` flake input" question was
 resolved — keep, it powers the Home Manager evaluation checks via
 `homeManagerConfiguration` and has already caught real issues.
 
+Also settled (recorded with rationale in `TODO_LIST.md` "Resolved
+decisions", plan 2 D1–D5): v0.1.0 disposition (leave it), `sshKeys` output
+future (keep), SECURITY.md (pointer file, created 2026-08-29), ARCHITECTURE
+placement (stay in AGENTS.md), dprint policy (prettier via treefmt).
+
 Still open (maintainer calls, no code change implied):
 
-- **v0.1.0 disposition**: its headline feature (`authorizedKeys`) never worked
-  at runtime. Recommendation: leave it (CHANGELOG already warns; compare links
-  are intact; deleting rewrites history for anyone who pinned).
-- **`sshKeys` output future**: personal public keys as a public flake output —
-  keep, or move to the private consumer config?
-- **SECURITY.md**: single-home the threat model (README owns it today) —
-  create `SECURITY.md` or keep the README section canonical?
-- **ARCHITECTURE placement**: keep the architecture section inside
-  `AGENTS.md` (recommended) or promote it to its own file?
+- **`aarch64-darwin` CI runner**: `aarch64-darwin` is a supported system but
+  its checks never run in CI (x86_64-linux + aarch64-linux only); a macOS
+  runner costs money — buy one or keep darwin eval-only (also the
+  precondition for revisiting `darwinModules`).
+- **Client-side greeting for unmanaged hosts**: evaluate
+  `RemoteCommand`/`LocalCommand` hacks for a fastfetch greeting on hosts
+  that do not run the server module, and almost certainly reject them as a
+  non-goal (product call; today only the server module greets).
+- **SystemNix pinning**: `nix-ssh-config` floats on `master` there (the
+  canary covers telephony, not SystemNix) — pin to a release tag or keep
+  floating (repo: SystemNix; TODO_LIST "Open items" row 38 holds the
+  module-adoption half).

@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **VM test: the fastfetch greeting subtest now runs a real interactive
+  pty session.** The v0.1.5 tag carries the injected-`SSH_TTY`
+  approximation; on `master` sshd itself sets `SSH_CONNECTION`/`SSH_TTY`
+  for a forced-TTY login, `bash -lc` re-enters `/etc/profile`, the
+  assertion is ANSI-stripped (fastfetch colorizes labels on a TTY) and
+  stdin is detached with `</dev/null` (a `-tt` session bridged to the
+  driver console never EOFs — the root cause of the pty stall)
+
+### Fixed
+
+- **VM test boot race hardened**: the client node now waits for a default
+  route before its first client→server contact (`start_all()` does not
+  guarantee every node finished booting; the `kbd-server` subtest already
+  waited explicitly)
+
+### Added
+
+- SECURITY.md: direct advisory link, response-time targets (7 days
+  assessment, 30 days fix) and a security-practices section
+- `.buildflow.yml` skips BuildFlow's `dprint-format` step: dprint and
+  this repo's treefmt (nixfmt + prettier) disagree on Markdown table
+  padding and YAML quote style, so each BuildFlow run flipped the same
+  files back and forth (2026-12-01)
+
 ## [v0.1.5] - 2026-09-21
 
 ### Changed
