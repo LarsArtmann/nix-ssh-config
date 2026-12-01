@@ -64,6 +64,21 @@ HM-in-NixOS VM runtime proof (activation script, real login through the
 rendered config, ML-KEM negotiation, ControlMaster socket); both
 kill-switch tested; see CHANGELOG.
 
+Executed 2026-12-01: `statix check` wired into CI (check + aarch64 jobs) ·
+README "Fastfetch Login Greeting" subsection + `examples/server.nix` opt-out
++ security rationale · fish wording fix (module option description, module
+comment, AGENTS gotcha) · ANSI-strip assertion kill-switched (a removed
+strip goes red on the colorized greeting) · `loginShellInit` merge-
+composition check (consumer init + module hook both run; kill-switched) ·
+`nixos-fastfetch-fish` transport check (foreign-env + babelfish modes;
+kill-switched) · real-pty **zsh** greeting subtest (kill-switched via a
+disabled zsh) · once-per-session marker subtest — its kill-switch exposed
+that the negative assertions were vacuous against colorized output (raw
+"OS:" never appears), fixed by stripping before every negative assert ·
+`tests/README.md` VM runbook. Rows 5/15/16/17/19/20/22 removed (done),
+row 18 declined (see Resolved decisions), row 21 narrowed to the fish
+runtime-proof remainder.
+
 ## Resolved decisions
 
 | Decision                                               | Verdict                            | Rationale                                                                                                                                                                                                                    |
@@ -75,6 +90,7 @@ kill-switch tested; see CHANGELOG.
 | `sshKeys` public output future (D3, plan 2)            | **Keep**                           | Public keys are public; the output is load-bearing in README's quick-start and consumed downstream.                                                                                                                          |
 | SECURITY.md (D4, plan 2)                               | **Pointer file**                   | README stays the canonical threat model; `SECURITY.md` is a short pointer with disclosure policy (created 2026-08-29).                                                                                                       |
 | ARCHITECTURE placement (D5, plan 2)                    | **Stay in AGENTS.md**              | One consumer (AI sessions + maintainer); a separate file is ceremony at this size.                                                                                                                                           |
+| Separate `sh -n` syntax gate for the hook (row 18)     | **Won't implement**                | The VM executes the hook for real in three subtests (bash greeting, zsh greeting, marker); a syntax-only lint duplicates a class already proven at runtime, and babelfish translation is separately build-proven by `nixos-fastfetch-fish`. Decision 2026-12-01. |
 | Track `~/.config/crush/skills` in a repo? (D5, plan 3) | **Yes, dotfiles repo — parked**    | The docs-health annotate tooling fix (plan 2 F78) lives only in the home dir; silent tooling drift is real. Creating the dotfiles repo is maintainer setup work outside this repo's scope — recorded so it is not forgotten. |
 
 ## Executed 2026-08-29 (plan 2 — removed rows, see CHANGELOG)

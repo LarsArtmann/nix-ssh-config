@@ -30,6 +30,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   route before its first client→server contact (`start_all()` does not
   guarantee every node finished booting; the `kbd-server` subtest already
   waited explicitly)
+- **VM fastfetch negative assertions were vacuous against colorized
+  output** (found by the marker kill-switch, 2026-12-01): a FIRED
+  fastfetch colorizes its labels on a real pty (`ESC[36mOS ESC[0m:`), so
+  the literal `OS:` never appears in raw output and the
+  `"OS:" not in output` checks passed even when the hook fired — the
+  marker subtest survived a marker guard removed entirely. All negative
+  assertions now ANSI-strip before checking
 
 ### Added
 
