@@ -1521,16 +1521,34 @@
             # raw text would pass even when the hook fired (kill-switch
             # finding 2026-12-01: the un-stripped marker subtest survived
             # a guard removed entirely).
-            with subtest("session marker suppresses a repeat greeting"):
+            # The once-per-session marker. PROVEN SUBTLETY (probe run
+            # 2026-12-01): sshd executes -tt forced commands through the
+            # user's shell AS A LOGIN SHELL - /etc/profile (and the hook)
+            # runs BEFORE the forced command, so a marker preset inside
+            # the command string cannot suppress the wrapper's greeting
+            # (PRE/POST env probe printed 1s while fastfetch's logo had
+            # already been emitted). The honest probe is a NESTED login
+            # shell: the wrapper fires once and exports
+            # SSH_FASTFETCH_SHOWN; the nested login shells inherit it and
+            # must stay silent - exactly the su - / tmux-pane path.
+            # Count on STRIPPED text: a fired greeting is colorized (raw
+            # "OS:" never appears), so an unstripped count would be
+            # vacuous (the original negative assertions were - caught by
+            # this subtest's own kill-switch).
+            with subtest("session marker suppresses nested login-shell greetings"):
+                import re
+
                 status, output = client.execute(
                     "ssh -i /root/test-key"
                     + ssh_flags
-                    + " -tt testuser@server 'echo PRE: $SSH_FASTFETCH_SHOWN; SSH_FASTFETCH_SHOWN=1 bash -lc \"echo POST: $SSH_FASTFETCH_SHOWN\"' </dev/null 2>&1"
+                    + " -tt testuser@server 'bash -lc \"bash -lc true\"' </dev/null 2>&1"
                 )
-                print("MARKER-PROBE-STATUS:", status)
-                print("MARKER-PROBE-OUTPUT-START")
-                print(output)
-                print("MARKER-PROBE-OUTPUT-END")
+                assert status == 0, f"nested login failed (status {status}): {output}"
+                clean_marker = re.compile(r"\x1b\[[0-9;]*m").sub("", output)
+                count = clean_marker.count("OS:")
+                assert count == 1, (
+                    f"expected exactly one greeting per session, got {count}: {output}"
+                )
 
             # The guards must keep non-interactive ssh commands and local
             # (non-SSH) login shells silent — scp/rsync/systemd output
