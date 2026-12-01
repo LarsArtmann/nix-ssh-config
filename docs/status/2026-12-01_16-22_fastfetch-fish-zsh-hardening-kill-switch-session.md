@@ -94,10 +94,12 @@ reproduce.
 - `statix check` exit 0.
 - `nix flake check --all-systems --no-build` exit 0 (all three systems,
   including the new counts and docs guards).
-- Full `nix flake check`: **pending at write time** — the host sat at load
-  average 146 (other sessions' Go builds), so the first attempt hit a 25
-  min `timeout` kill with the VMs crawling, not stalled. Rerun bounded;
-  result recorded below before this report is left un-annotated.
+- Full `nix flake check` **exit 0** on the final tree (completed despite
+  the host load spiking to 165 mid-run; the first attempt had hit a 25 min
+  `timeout` kill with the VMs crawling under load 146 — an environment
+  limit, not a repo fault). `nix fmt -- --fail-on-change` and
+  `statix check` re-verified exit 0 on the same tree after this section
+  was written (markdown-only delta, treefmt-covered).
 
 ## f) Open items
 
