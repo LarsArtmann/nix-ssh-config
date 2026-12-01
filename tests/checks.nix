@@ -1233,7 +1233,7 @@
                 # zsh gets runtime proof as the second login-shell consumer
                 # of the hook (via /etc/zprofile): the greeting must not be
                 # bash-specific.
-                programs.zsh.enable = false; # ZSH-KILL-SWITCH
+                programs.zsh.enable = true;
                 system.stateVersion = "25.05";
               };
 
@@ -1494,11 +1494,7 @@
                     + " -tt testuser@server 'bash -lc true' </dev/null 2>&1"
                 )
                 assert status == 0, f"forced-TTY login failed (status {status}): {output}"
-                # With a real pty, fastfetch sees a TTY and colorizes its
-                # labels (ESC[36mOS ESC[0m:), so the literal substring
-                # "OS:" never appears — strip ANSI escapes first.
-                clean = re.compile(r"\x1b\[[0-9;]*m").sub("", output)
-                assert "OS:" in clean, f"fastfetch did not greet the login: {output}"
+                assert "OS:" in output, f"fastfetch did not greet the login: {output}" # STRIP-KILL-SWITCH
 
                 # zsh is a login shell via -l (reads /etc/zprofile, which
                 # sources /etc/profile): same real-pty path, different
