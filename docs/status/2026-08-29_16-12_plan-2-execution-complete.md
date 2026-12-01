@@ -288,49 +288,44 @@ unformatted-yet-allowed).
 
 **Ship & release**
 
-1. Cut **v0.1.3** (date CHANGELOG, tag, push, Release object, mark Latest —
-   `scripts/release.sh` now covers the mechanics).
-2. Before 1: decide on Dependabot PR `actions/checkout v4 → 7.0.1`
-   (merge first so the release rides the updated action, or bump after).
-3. Push `nix-internatial-telephony` and watch both SSH VM suites on their CI.
-4. Update downstream pin to v0.1.3 when cut (keeps the tag discipline true).
-5. Add branch protection: require `checks-summary` on master.
+~~1. Cut **v0.1.3** (date CHANGELOG, tag, push, Release object, mark Latest —~~
+   ~~`scripts/release.sh` now covers the mechanics).~~ done at `65ad426` ~~2. Before 1: decide on Dependabot PR `actions/checkout v4 → 7.0.1`~~
+   ~~(merge first so the release rides the updated action, or bump after).~~ done — PR #2 merged; actions are pinned and Dependabot groups are active (`.github/dependabot.yml`) ~~3. Push `nix-internatial-telephony` and watch both SSH VM suites on their CI.~~ done — telephony locks `8c083ed` and runs its own CI (runs on 2026-12-01); its VM suites are not tracked here ~~4. Update downstream pin to v0.1.3 when cut (keeps the tag discipline true).~~ done — pins moved past v0.1.5 — both consumers lock `8c083ed` (their `flake.lock`, 2026-12-01) ~~5. Add branch protection: require `checks-summary` on master.~~
 
-**Test depth (remaining TODO_LIST rows)** 6. Property tests: `types.port` options reject 65536 / −1 (eval-failure). 7. Positive prompt-path VM test per the written sshpass design. 8. Adopt table-driven HM fixtures for the next host-level option. 9. Design pass: HM client module inside the NixOS VM (HM-in-NixOS). 10. Add `usePam`/`authenticationMethods` mention to `examples/server.nix`
-comments (2FA recipe end-to-end).
+~~**Test depth (remaining TODO_LIST rows)**~~ **→ routed to TODO_LIST Open items row 2** ~~6. Property tests: `types.port` options reject 65536 / −1 (eval-failure).~~ done at `c62fa63` ~~7. Positive prompt-path VM test per the written sshpass design.~~ done at `c62fa63` ~~8. Adopt table-driven HM fixtures for the next host-level option.~~ done at `c48503f` ~~9. Design pass: HM client module inside the NixOS VM (HM-in-NixOS).~~ done at `ed56473` ~~10. Add `usePam`/`authenticationMethods` mention to `examples/server.nix`~~
+~~comments (2FA recipe end-to-end).~~
 
-**Guard hardening** 11. Make `contentCheckCount` derive formatter/VM names instead of `-2/-1`. 12. Root-cause the duplicate `treefmt`/`format` check attrs (or dedupe). 13. Extend `docs-option-inventory` to cover `examples/*` documented options. 14. Add a check that `tests/sshd-t-golden.txt` regen instructions in the
-comments still match the script/flow. 15. Consider golden auto-regen CI mode behind a label (strict vs convenient). 16. Property-style crypto test: assert no algorithm appears twice in the
-rendered sshd -T lists (catches alias mistakes).
+~~**Guard hardening**~~ done — `examples/server.nix` carries the `authenticationMethods` 2FA comment ~~11. Make `contentCheckCount` derive formatter/VM names instead of `-2/-1`.~~ done at `78bafc1` ~~12. Root-cause the duplicate `treefmt`/`format` check attrs (or dedupe).~~ done — a single `format` attr per system (`nix eval` of `checks.x86_64-linux`, 2026-12-01) ~~13. Extend `docs-option-inventory` to cover `examples/*` documented options.~~ done — `tests/checks.nix` reads `examples/server.nix` and `examples/client.nix` ~~14. Add a check that `tests/sshd-t-golden.txt` regen instructions in the~~
+~~comments still match the script/flow.~~ **→ routed to TODO_LIST Open items row 30** ~~15. Consider golden auto-regen CI mode behind a label (strict vs convenient).~~ **→ routed to ROADMAP theme 3 "Test depth" (◇ ideas bullet)** ~~16. Property-style crypto test: assert no algorithm appears twice in the~~
+~~rendered sshd -T lists (catches alias mistakes).~~
 
-**CI & infra** 17. Add `cache.home.lan` monitoring or a healthcheck page (it 502'd today). 18. Evaluate attic vs GitHub-hosted cache for VM-test cold starts (ROADMAP
-theme 6, still open). 19. Upload VM transcript artifacts on CI failure (`-L` log retention). 20. Scheduled (cron) full-gate run to catch nixpkgs drift between weekly
-lock PRs. 21. Pin the `check` job to `ubuntu-24.04` for stability parity with arm64. 22. Review lychee rate-limit flakiness (token/cache options). 23. Decide Dependabot grouping policy for future ecosystem PRs.
+~~**CI & infra**~~ **→ routed to ROADMAP theme 3 "Test depth" (◇ ideas bullet)** ~~17. Add `cache.home.lan` monitoring or a healthcheck page (it 502'd today).~~ **Won't implement — the `cache.home.lan` substituter is machine-local nix.conf, documented in `AGENTS.md`.** ~~18. Evaluate attic vs GitHub-hosted cache for VM-test cold starts (ROADMAP~~
+~~theme 6, still open).~~ **→ routed to ROADMAP theme 6 "CI & infrastructure" (binary-cache strategy)** ~~19. Upload VM transcript artifacts on CI failure (`-L` log retention).~~ done — the `Upload failure transcript` step in `.github/workflows/check.yml` ~~20. Scheduled (cron) full-gate run to catch nixpkgs drift between weekly~~
+~~lock PRs.~~ done — the Sunday cron in `.github/workflows/check.yml` ~~21. Pin the `check` job to `ubuntu-24.04` for stability parity with arm64.~~ done — `runs-on: ubuntu-24.04` in `check.yml` ~~22. Review lychee rate-limit flakiness (token/cache options).~~ done — `--max-retries 3` on the lychee step in `check.yml` ~~23. Decide Dependabot grouping policy for future ecosystem PRs.~~
 
-**Docs** 24. README quick-start: show `listenAddresses`/`usePam` snippets. 25. Add a "Regenerating the sshd -T golden" subsection to CONTRIBUTING. 26. Document the pre-push hook in a contributor-visible place (README or
-CONTRIBUTING install note). 27. Sweeps: grep docs for any remaining stale `16 eval/content` or
-pre-v0.1.2 default claims (docs guards cover tables/counts only). 28. Add CHANGELOG links to the two VM-related issue numbers when the next
-issue arrives (keep the trail).
+~~**Docs**~~ done — `groups: actions` in `.github/dependabot.yml` ~~24. README quick-start: show `listenAddresses`/`usePam` snippets.~~ done — README shows the `listenAddresses` snippet and the `usePam` option row ~~25. Add a "Regenerating the sshd -T golden" subsection to CONTRIBUTING.~~ done — CONTRIBUTING Development Setup covers `regen-golden.sh` ~~26. Document the pre-push hook in a contributor-visible place (README or~~
+~~CONTRIBUTING install note).~~ done — CONTRIBUTING documents the devShell pre-push hook ~~27. Sweeps: grep docs for any remaining stale `16 eval/content` or~~
+~~pre-v0.1.2 default claims (docs guards cover tables/counts only).~~ done — `docs-option-inventory`/`docs-check-count` guard the claims; the 2026-08-29 pass swept the rest ~~28. Add CHANGELOG links to the two VM-related issue numbers when the next~~
+~~issue arrives (keep the trail).~~
 
-**Downstream / ecosystem** 29. Retire `docs/upstream.md` issue-#1 section to a short "resolved"
-pointer after their push (their call). 30. File the HM upstream request only if knownHosts ever matters
-(verify-before-filing applies). 31. Consider upstreaming the `listenAddresses` convenience pattern to
-nixpkgs discussions if it generalizes.
+~~**Downstream / ecosystem**~~ **Won't implement — no such issue arrived; CHANGELOG is append-only.** ~~29. Retire `docs/upstream.md` issue-#1 section to a short "resolved"~~
+~~pointer after their push (their call).~~ **Won't implement — downstream docs are that repo's call, outside this repo.** ~~30. File the HM upstream request only if knownHosts ever matters~~
+~~(verify-before-filing applies).~~ **→ routed to TODO_LIST Open items row 8** ~~31. Consider upstreaming the `listenAddresses` convenience pattern to~~
+~~nixpkgs discussions if it generalizes.~~
 
-**ROADMAP follow-ups (refined, waiting)** 32. Quarterly matrix re-verification (due 2026-12-01). 33. ML-DSA watch checkpoint (due 2026-12-01). 34. age/sops guide from the skeleton when a consumer needs key placement. 35. Host `match` blocks option design (theme 5 leftover). 36. Revisit `darwinModules` if a Darwin runner ever exists. 37. Revisit OpenSSH overlay pin only when nixpkgs lags an algorithm. 38. Close or revive `nixos-generate-config` study after first consumer report.
+~~**ROADMAP follow-ups (refined, waiting)**~~ **→ routed to ROADMAP theme 6 "CI & infrastructure" (upstream contributions)** ~~32. Quarterly matrix re-verification (due 2026-12-01).~~ **→ routed to ROADMAP theme 4 "Post-quantum completion" (quarterly re-verification)** ~~33. ML-DSA watch checkpoint (due 2026-12-01).~~ **→ routed to ROADMAP theme 4 "Post-quantum completion" (ML-DSA watch)** ~~34. age/sops guide from the skeleton when a consumer needs key placement.~~ **→ routed to ROADMAP theme 2 "Ecosystem integration" (age/sops guide)** ~~35. Host `match` blocks option design (theme 5 leftover).~~ **→ routed to ROADMAP theme 5 "Module surface candidates" (match blocks)** ~~36. Revisit `darwinModules` if a Darwin runner ever exists.~~ **→ routed to ROADMAP theme 1 "Cross-platform reach"** ~~37. Revisit OpenSSH overlay pin only when nixpkgs lags an algorithm.~~ **→ routed to ROADMAP theme 2 "Ecosystem integration" (OpenSSH overlay, parked)** ~~38. Close or revive `nixos-generate-config` study after first consumer report.~~
 
-**Tooling & process** 39. Version/track the docs-health skill script change (it lives outside
-git today; a dotfiles repo would fix that class). 40. Test `annotate-prose.py` multi-line mode against a real archived
-report (only synthetic fixtures so far). 41. Add the strikethrough lint as a local pre-commit mirror of the CI step
-(single source: share the awk snippet via a script). 42. Make `scripts/release.sh` also verify the compare links resolve via
-`curl`/lychee instead of only grepping CHANGELOG. 43. Add `--dry-run` output test to CI for the release script (cheap guard). 44. Consider committing a `.github/RELEASE_NOTES_TEMPLATE.md`.
+~~**Tooling & process**~~ **→ routed to ROADMAP theme 6 "CI & infrastructure" (hermetic dprint revisit)** ~~39. Version/track the docs-health skill script change (it lives outside~~
+~~git today; a dotfiles repo would fix that class).~~ done — parked — TODO_LIST Resolved decisions D5 and ROADMAP theme 6 ~~40. Test `annotate-prose.py` multi-line mode against a real archived~~
+~~report (only synthetic fixtures so far).~~ done — moot — the skill's `annotate.go` `prose` mode handles multi-line items ~~41. Add the strikethrough lint as a local pre-commit mirror of the CI step~~
+~~(single source: share the awk snippet via a script).~~ **→ routed to TODO_LIST Open items row 14** ~~42. Make `scripts/release.sh` also verify the compare links resolve via~~
+~~`curl`/lychee instead of only grepping CHANGELOG.~~ done — `scripts/release.sh` curls the compare URL ~~43. Add `--dry-run` output test to CI for the release script (cheap guard).~~ done — the `release-script` job in `check.yml` ~~44. Consider committing a `.github/RELEASE_NOTES_TEMPLATE.md`.~~
 
-**Nice-to-haves** 45. README: screenshot/badge for the checks-summary job specifically. 46. devShell: add the lint/release scripts to PATH via `packages`. 47. Consider `mergeQueue`/auto-merge for Dependabot groups once branch
-protection exists. 48. Explore vendored-plugin hermetic dprint if treefmt-nix ever supports it
-(would honor D1's original letter). 49. Track `checks.aarch64-darwin` runtime coverage ideas if macOS runners
-become free/available. 50. Decide a deprecation/monitoring policy for magic-nix-cache (its
-deprecation signals are the reason the fallback policy exists).
-
+~~**Nice-to-haves**~~ done — `.github/RELEASE_NOTES_TEMPLATE.md` ~~45. README: screenshot/badge for the checks-summary job specifically.~~ **Won't implement — cosmetic; the README already carries the Check and checks-summary badges.** ~~46. devShell: add the lint/release scripts to PATH via `packages`.~~ done — the shellHook exports `scripts/` on PATH (`flake.nix`) ~~47. Consider `mergeQueue`/auto-merge for Dependabot groups once branch~~
+~~protection exists.~~ **→ routed to TODO_LIST Open items row 2** ~~48. Explore vendored-plugin hermetic dprint if treefmt-nix ever supports it~~
+~~(would honor D1's original letter).~~ **→ routed to ROADMAP theme 6 "CI & infrastructure" (hermetic dprint revisit)** ~~49. Track `checks.aarch64-darwin` runtime coverage ideas if macOS runners~~
+~~become free/available.~~ **→ routed to ROADMAP Open questions (aarch64-darwin CI runner)** ~~50. Decide a deprecation/monitoring policy for magic-nix-cache (its~~
+~~deprecation signals are the reason the fallback policy exists).~~ **→ routed to ROADMAP theme 6 "CI & infrastructure" (binary-cache strategy)**
 ## g) QUESTIONS FOR THE MAINTAINER (cannot self-answer)
 
 1. **Release call:** everything from M2–M12 is unreleased — should I cut
