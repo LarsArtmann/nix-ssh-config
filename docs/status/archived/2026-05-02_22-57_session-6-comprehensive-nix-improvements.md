@@ -44,11 +44,11 @@ Full codebase improvement session focused on Nix infrastructure: ~~added 14 eval
 
 | #     | What                                            | Priority                                                                                                                            | Effort | Notes |
 | ----- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------ | ----- |
-| ~~1~~ | ~~nix-darwin server module (`darwinModules`)~~  | ~~macOS sshd configuration. Different module system than NixOS.~~ → ROADMAP.md "Cross-platform reach" — still open                  |        |       |
-| ~~2~~ | ~~age/sops-nix integration~~                    | ~~Secret management for SSH keys. Requires design decision on key distribution.~~ → ROADMAP.md "Ecosystem integration" — still open |        |       |
-| ~~3~~ | ~~Post-quantum signature migration (ML-DSA)~~   | ~~No OpenSSH implementation timeline exists. Watch upstream.~~ → ROADMAP.md "Post-quantum completion" — still open                  |        |       |
-| ~~4~~ | ~~Home Manager OrbStack/Colima test on Darwin~~ | ~~Can't test on Linux; needs Darwin CI runner or mock.~~ → ROADMAP.md "Cross-platform reach" — still open                           |        |       |
-| ~~5~~ | ~~Git versioning (v0.1.0 tag)~~                 | ~~Ready to tag after commit.~~ → TODO_LIST.md High — still open                                                                     |        |       |
+| ~~1~~ | ~~nix-darwin server module (`darwinModules`)~~  | ~~macOS sshd configuration. Different module system than NixOS.~~ **→ routed to ROADMAP theme 1 "Cross-platform reach" (darwinModules raw idea)**                  |        |       |
+| ~~2~~ | ~~age/sops-nix integration~~                    | ~~Secret management for SSH keys. Requires design decision on key distribution.~~ **→ routed to ROADMAP theme 2 "Ecosystem integration" (age/sops guide)** |        |       |
+| ~~3~~ | ~~Post-quantum signature migration (ML-DSA)~~   | ~~No OpenSSH implementation timeline exists. Watch upstream.~~ **→ routed to ROADMAP theme 4 "Post-quantum completion" (ML-DSA watch)**                  |        |       |
+| ~~4~~ | ~~Home Manager OrbStack/Colima test on Darwin~~ | ~~Can't test on Linux; needs Darwin CI runner or mock.~~ **→ routed to ROADMAP theme 1 "Cross-platform reach" (darwinModules raw idea)**                           |        |       |
+| ~~5~~ | ~~Git versioning (v0.1.0 tag)~~                 | ~~Ready to tag after commit.~~ done at `99d533b` (tag `v0.1.0`; now `v0.1.5` at `7007044`)                                                                     |        |       |
 
 ---
 
@@ -67,70 +67,70 @@ Full codebase improvement session focused on Nix infrastructure: ~~added 14 eval
 | ----- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | ~~1~~ | ~~**flake.nix size**~~                   | ~~340 lines — tests dominate~~ done (moot — 139 lines after `e910e78`)                                                                | ~~Extract `mkHmEval`, `nixosEval*` helpers to `tests/lib.nix` if it grows further~~ |
 | ~~2~~ | ~~**HM `.data` implementation detail**~~ | ~~`getBlock` helper accesses `.data` on matchBlocks~~ done (the whole `getBlock` helper was removed at `e910e78`)                     | ~~Home Manager internal structure; could break on HM update. Document as fragile.~~ |
-| ~~3~~ | ~~**`assertContains` JSON fragility**~~  | ~~Matches raw JSON like `"PasswordAuthentication":false`~~ → TODO_LIST.md Medium — still open                                         | ~~Could use `nix eval` for pure Nix comparisons instead of shell grep~~             |
+| ~~3~~ | ~~**`assertContains` JSON fragility**~~  | ~~Matches raw JSON like `"PasswordAuthentication":false`~~ done at `787dd94` (attribute-equality checks, no JSON grep)                                         | ~~Could use `nix eval` for pure Nix comparisons instead of shell grep~~             |
 | ~~4~~ | ~~**VM test only on x86_64-linux**~~     | ~~QEMU test skipped on aarch64-darwin and aarch64-linux~~ done (moot — VM test removed at `e910e78`; restore tracked in TODO_LIST.md) | ~~Add aarch64-linux VM test if CI has aarch64 runners~~                             |
-| ~~5~~ | ~~**testKey hardcoded**~~                | ~~Uses real key in flake.nix~~ → TODO_LIST.md Medium — still open                                                                     | ~~Should generate a throwaway test key, or use `self.sshKeys`~~                     |
-| ~~6~~ | ~~**No `nix-darwin` test**~~             | ~~Home Manager tests run on all systems, but no darwin-specific tests~~ → ROADMAP.md "Cross-platform reach" — still open              | ~~Add darwin VM test with UTM (complex, low priority)~~                             |
+| ~~5~~ | ~~**testKey hardcoded**~~                | ~~Uses real key in flake.nix~~ done at `94ccacb` (`tests/test-key{,.pub}` throwaway pair)                                                                     | ~~Should generate a throwaway test key, or use `self.sshKeys`~~                     |
+| ~~6~~ | ~~**No `nix-darwin` test**~~             | ~~Home Manager tests run on all systems, but no darwin-specific tests~~ **→ routed to ROADMAP theme 1 "Cross-platform reach" (darwinModules raw idea)**              | ~~Add darwin VM test with UTM (complex, low priority)~~                             |
 | ~~7~~ | ~~**`ssh-config` naming convention**~~   | ~~Uses hyphen, Nix convention is dots~~ done (deferred to hypothetical v2.0 — ROADMAP.md Non-goals)                                   | ~~Breaking change to rename — defer until v2.0 if ever~~                            |
 
 ---
 
-## F. Top 25 Things to Do Next
+## f) Top 25 Things to Do Next
 
 ### Priority 1 — Production Readiness (1 hr)
 
 | #     | Task                                                        | Effort                                                                                                                           | Impact                           |
 | ----- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| ~~1~~ | ~~Tag v0.1.0 release~~                                      | ~~2 min~~ → TODO_LIST.md High — still open                                                                                       | ~~First versioned release~~      |
+| ~~1~~ | ~~Tag v0.1.0 release~~                                      | ~~2 min~~ done at `99d533b` (tag `v0.1.0`; now `v0.1.5` at `7007044`)                                                                                       | ~~First versioned release~~      |
 | ~~2~~ | ~~Push to GitHub and verify CI passes~~                     | ~~5 min~~ done (pushed — but every CI run failed on platform mismatch; fix staged 2026-08-22, green run tracked in TODO_LIST.md) | ~~Confirms CI works end-to-end~~ |
 | ~~3~~ | ~~Add aarch64-linux VM test (if CI supports it)~~           | ~~30 min~~ done (moot — VM test removed at `e910e78`)                                                                            | ~~Cross-architecture coverage~~  |
-| ~~4~~ | ~~Generate throwaway test key instead of using real key~~   | ~~10 min~~ → TODO_LIST.md Medium — still open                                                                                    | ~~Security hygiene~~             |
-| ~~5~~ | ~~Replace JSON grep assertions with Nix-level comparisons~~ | ~~30 min~~ → TODO_LIST.md Medium — still open                                                                                    | ~~Less fragile tests~~           |
+| ~~4~~ | ~~Generate throwaway test key instead of using real key~~   | ~~10 min~~ done at `94ccacb`                                                                                    | ~~Security hygiene~~             |
+| ~~5~~ | ~~Replace JSON grep assertions with Nix-level comparisons~~ | ~~30 min~~ done at `787dd94`                                                                                    | ~~Less fragile tests~~           |
 
 ### Priority 2 — Architecture (2 hr)
 
 | #     | Task                                                            | Effort                                                          | Impact                     |
 | ----- | --------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------- |
-| ~~6~~ | ~~Consider `darwinModules` output for macOS sshd~~              | ~~1 hr~~ → ROADMAP.md "Cross-platform reach" — still open       | ~~Cross-platform server~~  |
+| ~~6~~ | ~~Consider `darwinModules` output for macOS sshd~~              | ~~1 hr~~ **→ routed to ROADMAP theme 1 "Cross-platform reach" (darwinModules raw idea)**       | ~~Cross-platform server~~  |
 | ~~7~~ | ~~Extract test helpers if flake.nix > 500 lines~~               | ~~30 min~~ done (moot — flake.nix is 139 lines after `e910e78`) | ~~Maintainability~~        |
-| ~~8~~ | ~~Add `lib.types.submodule` for bannerText (content + enable)~~ | ~~15 min~~ → TODO_LIST.md Medium — still open                   | ~~Better API than null~~   |
-| ~~9~~ | ~~Validate bannerText doesn't contain control characters~~      | ~~15 min~~ → TODO_LIST.md Medium — still open                   | ~~Prevents sshd breakage~~ |
+| ~~8~~ | ~~Add `lib.types.submodule` for bannerText (content + enable)~~ | ~~15 min~~ **NOT-DO — `nullOr str` with `null` as the opt-out was retained deliberately at `091dfbf`; no submodule**                   | ~~Better API than null~~   |
+| ~~9~~ | ~~Validate bannerText doesn't contain control characters~~      | ~~15 min~~ done at `091dfbf`                   | ~~Prevents sshd breakage~~ |
 
 ### Priority 3 — Features (3 hr)
 
 | #      | Task                                               | Effort                                                                 | Impact                      |
 | ------ | -------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------- |
-| ~~10~~ | ~~Add `forwardX11` option to host submodule~~      | ~~5 min~~ → TODO_LIST.md Medium (host submodule options) — still open  | ~~X11 forwarding per-host~~ |
-| ~~11~~ | ~~Add `proxyJump` option to host submodule~~       | ~~5 min~~ → TODO_LIST.md Medium (host submodule options) — still open  | ~~Jump host support~~       |
-| ~~12~~ | ~~Add `dynamicForwards` option to host submodule~~ | ~~10 min~~ → TODO_LIST.md Medium (host submodule options) — still open | ~~SOCKS proxy support~~     |
-| ~~13~~ | ~~Add `localForwards` option to host submodule~~   | ~~10 min~~ → TODO_LIST.md Medium (host submodule options) — still open | ~~Tunnel support~~          |
-| ~~14~~ | ~~Add `remoteForwards` option to host submodule~~  | ~~10 min~~ → TODO_LIST.md Medium (host submodule options) — still open | ~~Reverse tunnel support~~  |
+| ~~10~~ | ~~Add `forwardX11` option to host submodule~~      | ~~5 min~~ done at `f896de0`  | ~~X11 forwarding per-host~~ |
+| ~~11~~ | ~~Add `proxyJump` option to host submodule~~       | ~~5 min~~ done at `f896de0`  | ~~Jump host support~~       |
+| ~~12~~ | ~~Add `dynamicForwards` option to host submodule~~ | ~~10 min~~ done at `f896de0` | ~~SOCKS proxy support~~     |
+| ~~13~~ | ~~Add `localForwards` option to host submodule~~   | ~~10 min~~ done at `f896de0` | ~~Tunnel support~~          |
+| ~~14~~ | ~~Add `remoteForwards` option to host submodule~~  | ~~10 min~~ done at `f896de0` | ~~Reverse tunnel support~~  |
 
 ### Priority 4 — Quality (1 hr)
 
 | #      | Task                                                                 | Effort                                                                   | Impact                            |
 | ------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------- |
-| ~~15~~ | ~~Add test for `extraOptions` in host blocks~~                       | ~~5 min~~ → TODO_LIST.md High (restore content assertions) — still open  | ~~Covers `extraOptions` path~~    |
-| ~~16~~ | ~~Add test for OrbStack/Colima include logic~~                       | ~~15 min~~ → ROADMAP.md "Cross-platform reach" — still open              | ~~Darwin-specific coverage~~      |
-| ~~17~~ | ~~Add test for `identityFile` override per-host~~                    | ~~5 min~~ → TODO_LIST.md High (restore content assertions) — still open  | ~~Covers per-host identity~~      |
-| ~~18~~ | ~~Add test for GitHub.com matchBlock~~                               | ~~5 min~~ → TODO_LIST.md High (restore content assertions) — still open  | ~~Covers hardcoded GitHub block~~ |
-| ~~19~~ | ~~Add property test: all crypto algorithms are valid OpenSSH names~~ | ~~15 min~~ → TODO_LIST.md High (restore content assertions) — still open | ~~Prevents typos~~                |
-| ~~20~~ | ~~Add test: sshd -T output matches expected config exactly~~         | ~~15 min~~ → ROADMAP.md "Test depth" — still open                        | ~~Full runtime validation~~       |
+| ~~15~~ | ~~Add test for `extraOptions` in host blocks~~                       | ~~5 min~~ done — `extraOptions` asserted by `hm-host-options` (`tests/checks.nix`)  | ~~Covers `extraOptions` path~~    |
+| ~~16~~ | ~~Add test for OrbStack/Colima include logic~~                       | ~~15 min~~ **→ routed to ROADMAP theme 1 "Cross-platform reach" (darwinModules raw idea)**              | ~~Darwin-specific coverage~~      |
+| ~~17~~ | ~~Add test for `identityFile` override per-host~~                    | ~~5 min~~ done — per-host `identityFile` isolated in the `hostFixtures` table (`c48503f`)  | ~~Covers per-host identity~~      |
+| ~~18~~ | ~~Add test for GitHub.com matchBlock~~                               | ~~5 min~~ done — `hm-github-preset` asserts the GitHub block (`tests/checks.nix`)  | ~~Covers hardcoded GitHub block~~ |
+| ~~19~~ | ~~Add property test: all crypto algorithms are valid OpenSSH names~~ | ~~15 min~~ done at `dc7b68c` (VM `ssh -Q supports every configured algorithm`) | ~~Prevents typos~~                |
+| ~~20~~ | ~~Add test: sshd -T output matches expected config exactly~~         | ~~15 min~~ done at `620bd8f` (`tests/sshd-t-golden.txt` + VM golden subtest)                        | ~~Full runtime validation~~       |
 
 ### Priority 5 — Polish (30 min)
 
 | #      | Task                                               | Effort                                                                         | Impact                             |
 | ------ | -------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------- |
 | ~~21~~ | ~~Add `nix run .#check` app that runs all checks~~ | ~~5 min~~ **Won't implement — `nix flake check` is already a single command.** | ~~Convenience~~                    |
-| ~~22~~ | ~~Add flake overlay with openssh package~~         | ~~15 min~~ → ROADMAP.md "Ecosystem integration" — still open                   | ~~Pinned OpenSSH version~~         |
-| ~~23~~ | ~~Consider `nixos-generate-config` integration~~   | ~~10 min~~ → ROADMAP.md "Ecosystem integration" — still open                   | ~~Auto-generate from sshd config~~ |
+| ~~22~~ | ~~Add flake overlay with openssh package~~         | ~~15 min~~ **→ routed to ROADMAP theme 2 "Ecosystem integration" (age/sops guide)**                   | ~~Pinned OpenSSH version~~         |
+| ~~23~~ | ~~Consider `nixos-generate-config` integration~~   | ~~10 min~~ **→ routed to ROADMAP theme 2 "Ecosystem integration" (age/sops guide)**                   | ~~Auto-generate from sshd config~~ |
 
 ### Priority 6 — Future
 
 | #      | Task                                               | Effort                                                      | Impact                      |
 | ------ | -------------------------------------------------- | ----------------------------------------------------------- | --------------------------- |
-| ~~24~~ | ~~age/sops-nix integration for secret management~~ | ~~2 hr~~ → ROADMAP.md "Ecosystem integration" — still open  | ~~Secure key distribution~~ |
-| ~~25~~ | ~~ML-DSA signature migration plan~~                | ~~TBD~~ → ROADMAP.md "Post-quantum completion" — still open | ~~Post-quantum auth~~       |
+| ~~24~~ | ~~age/sops-nix integration for secret management~~ | ~~2 hr~~ **→ routed to ROADMAP theme 2 "Ecosystem integration" (age/sops guide)**  | ~~Secure key distribution~~ |
+| ~~25~~ | ~~ML-DSA signature migration plan~~                | ~~TBD~~ **→ routed to ROADMAP theme 4 "Post-quantum completion" (ML-DSA watch)** | ~~Post-quantum auth~~       |
 
 ---
 
@@ -200,9 +200,9 @@ $ nix flake check --all-systems --verbose 2>&1 | grep "checking derivation check
 
 29 check derivations across 3 architectures (aarch64-darwin, x86_64-linux, aarch64-linux):
 
-- ~~14 per-system evaluation tests × 3 systems = 42 evaluation checks~~
-- ~~1 VM integration test (x86_64-linux only)~~
-- ~~All pass.~~
+- ~~14 per-system evaluation tests × 3 systems = 42 evaluation checks~~ superseded — pre-flake-parts counts; see the 2026-08-22 correction below (`docs-check-count` now guards 22 per system, 23 on Linux)
+- ~~1 VM integration test (x86_64-linux only)~~ superseded — still exactly one VM test (`nixos-vm-sshd`, x86_64-linux only)
+- ~~All pass.~~ done — all pass; CI `Check` green on master `8c083ed` (2026-11-29)
 
 > **2026-08-22 correction:** these counts describe the pre-flake-parts suite. The migration at `e910e78` removed the VM test and the content-assertion tests; the current suite is 4 checks + format per system (see FEATURES.md). Additionally, every CI run since inception failed on a platform mismatch until the workflow fix staged on 2026-08-22 (see TODO_LIST.md).
 

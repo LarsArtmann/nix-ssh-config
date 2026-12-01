@@ -120,8 +120,7 @@ but only after ~40 minutes of chasing a wrong diagnosis.
    docs-health pass)
 5. ~~**Enforce markdown formatting (dprint) via treefmt/CI** — known open
    gap since 2026-08-22 (b/2 there); my misaligned table rows are the
-   newest symptom. Decide policy (it reformats archived reports too).~~ →
-   TODO_LIST "Decisions" (dprint policy, blocked on maintainer) — still open
+   newest symptom. Decide policy (it reformats archived reports too).~~ done at `f453fdc` (prettier joined nixfmt in treefmt, `dprint.json` dropped — decision D1)
 6. ~~**Em-dash policy for Nix source:** either clean the option
    descriptions/comments to the global convention or record a per-repo
    exception; currently mixed within single files.~~ done (cleaned in the
@@ -138,13 +137,13 @@ but only after ~40 minutes of chasing a wrong diagnosis.
 
 **Ship / remote (blocking the issue's paper trail):**
 
-1. ~~Comment on issue #1: verification summary, fix, nuance (PAM unixAuth coupling), release pointer~~ → TODO_LIST "Release & remote actions" — still open
-2. ~~Close issue #1 after the release ships~~ → TODO_LIST "Release & remote actions" — still open
-3. ~~Commit the working tree (message per repo style; attribution footer)~~ → TODO_LIST "Release & remote actions" — still open (tree still uncommitted at the 2026-08-29 docs-health pass)
-4. ~~Cut v0.1.2: date the `[Unreleased]` CHANGELOG section, annotated tag, push tag + master~~ → TODO_LIST "Release & remote actions" — still open
-5. ~~Verify GitHub CI green on both jobs (x86_64 + native aarch64) after push~~ → TODO_LIST "Release & remote actions" — still open
+1. ~~Comment on issue #1: verification summary, fix, nuance (PAM unixAuth coupling), release pointer~~ done — issue #1 closed 2026-08-29 with the verification summary (2 comments; `gh issue view 1`)
+2. ~~Close issue #1 after the release ships~~ done — issue #1 closed 2026-08-29
+3. ~~Commit the working tree (message per repo style; attribution footer)~~ done — committed; v0.1.2 cut at `aab6b6b`
+4. ~~Cut v0.1.2: date the `[Unreleased]` CHANGELOG section, annotated tag, push tag + master~~ done at `aab6b6b` (tag `v0.1.2`)
+5. ~~Verify GitHub CI green on both jobs (x86_64 + native aarch64) after push~~ done — CI `Check` green on master `8c083ed` (2026-11-29)
 6. ~~Create the GitHub _Release object_ for v0.1.2 (prior session b/1: tags exist, releases don't)~~ → TODO_LIST "Release & remote actions" — still open (also missing for v0.1.0/v0.1.1, re-verified 2026-08-29)
-7. ~~After v0.1.2: drop the redundant `extraSettings.KbdInteractiveAuthentication = false` workaround in nix-international-telephony and its now-duplicated docs claims (AGENTS/README/FEATURES there)~~ → ROADMAP "Ecosystem integration" (retire downstream workarounds) — still open
+7. ~~After v0.1.2: drop the redundant `extraSettings.KbdInteractiveAuthentication = false` workaround in nix-international-telephony and its now-duplicated docs claims (AGENTS/README/FEATURES there)~~ done — telephony's `.nix` files carry no `KbdInteractiveAuthentication` workaround (verified 2026-12-01; ROADMAP theme 2)
 
 **Test depth (builds on this session's subtests):** 8. ~~VM: wrong-key login rejected (negative path)~~ → TODO_LIST "Test depth" — still open 9. ~~VM: banner actually delivered to a connecting client (assert pre-auth banner text)~~ → TODO_LIST "Test depth" — still open 10. ~~VM: positive prompt-path test — enable a PAM prompt module (or `unixAuth`) deliberately and prove `KbdInteractiveAuthentication no` still blocks it end-to-end (stronger than the method-list assertion)~~ → ROADMAP "Test depth" — still open (design first) 11. ~~VM: `sshd -T` golden-snapshot comparison (full effective config) instead of per-directive greps — catches regressions in directives nobody thought to assert~~ → TODO_LIST "Test depth" — still open 12. ~~Client-side runtime proof: `ssh -G` on a rendered Home Manager config (prior session c/5)~~ → TODO_LIST "Test depth" — still open 13. ~~Eval check: `AuthenticationMethods` interplay if/when modeled (see 24)~~ → ROADMAP "Module surface candidates" — still open 14. ~~Docs-drift guard: check that every option in README's server/client tables exists in the modules (and ideally vice versa)~~ → TODO_LIST "Test depth" — still open 15. ~~Consider asserting in tests that docs' check counts match `builtins.attrNames checks` (or auto-generate those numbers)~~ → TODO_LIST "Test depth" (folded into the docs-drift guard) — still open
 
@@ -156,9 +155,9 @@ but only after ~40 minutes of chasing a wrong diagnosis.
 
 ## g) QUESTIONS (cannot be answered from the repo)
 
-1. ~~**Remote actions:** may I (a) comment on and close issue #1, (b) commit, (c) tag v0.1.2 and push? Which subset — all, or do you want to handle the release narrative yourself?~~ → TODO_LIST "Release & remote actions" — still open, blocked on maintainer authorization
+1. ~~**Remote actions:** may I (a) comment on and close issue #1, (b) commit, (c) tag v0.1.2 and push? Which subset — all, or do you want to handle the release narrative yourself?~~ resolved — authorization given; v0.1.2 cut at `aab6b6b`, issue #1 closed 2026-08-29
 2. ~~**Duplicate status reports from today:** merge the mid-session report into this one and archive/delete it, or keep both (and should I fix its missing HH-MM timestamp in the filename)?~~ Resolved in the 2026-08-29 docs-health pass: both kept, fully annotated, archived; the original filename was kept rather than inventing a timestamp
-3. ~~**Downstream repo ownership:** when v0.1.2 is out, do you want me to remove the redundant workaround in nix-international-telephony (its tests/docs reference it in ~10 places), or is that repo yours to touch?~~ → ROADMAP "Ecosystem integration" (retire downstream workarounds) — still open
+3. ~~**Downstream repo ownership:** when v0.1.2 is out, do you want me to remove the redundant workaround in nix-international-telephony (its tests/docs reference it in ~10 places), or is that repo yours to touch?~~ resolved — the workaround is gone from telephony (verified 2026-12-01)
 
 ---
 

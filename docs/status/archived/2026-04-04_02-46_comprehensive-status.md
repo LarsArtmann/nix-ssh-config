@@ -75,17 +75,17 @@ These are in-progress changes — likely from a concurrent session or manual edi
 | ~~7~~  | ~~**OpenSSH version compatibility docs** — mlkem768x25519-sha256 requires OpenSSH 9.x+. Document minimum versions~~       | ~~Medium~~ done at `abe5144`                                                         | ~~15 min~~ |
 | ~~8~~  | ~~**Hardcoded default user `"lars"`** — Should use `config.home.username`~~                                               | ~~Medium~~ done at `78a96ec`                                                         | ~~5 min~~  |
 | ~~9~~  | ~~**Evaluate `home-manager` input necessity**~~                                                                           | ~~Medium~~ done (decision: keep — powers the HM eval checks)                         | ~~10 min~~ |
-| ~~10~~ | ~~**Example configurations** — No `examples/` directory~~                                                                 | ~~Medium~~ → TODO_LIST.md Low — still open                                           | ~~30 min~~ |
+| ~~10~~ | ~~**Example configurations** — No `examples/` directory~~                                                                 | ~~Medium~~ done at `19170ed` (`examples/client.nix`, `examples/server.nix`; `examples-evaluate` check)                                           | ~~30 min~~ |
 | ~~11~~ | ~~**CHANGELOG.md**~~                                                                                                      | ~~Low~~ done at `abe5144`                                                            | ~~10 min~~ |
 | ~~12~~ | ~~**CONTRIBUTING.md**~~                                                                                                   | ~~Low~~ done at `abe5144`                                                            | ~~15 min~~ |
 | ~~13~~ | ~~**`.editorconfig`**~~                                                                                                   | ~~Low~~ done at `2f25e95`                                                            | ~~5 min~~  |
-| ~~14~~ | ~~**Versioning/tags**~~                                                                                                   | ~~Low~~ → TODO_LIST.md High — still open                                             | ~~15 min~~ |
+| ~~14~~ | ~~**Versioning/tags**~~                                                                                                   | ~~Low~~ done at `99d533b` (tag `v0.1.0`; now `v0.1.5` at `7007044`)                                             | ~~15 min~~ |
 | ~~15~~ | ~~**NixOS VM integration test**~~                                                                                         | ~~Medium~~ done at `1e00553`, removed at `e910e78` (restore tracked in TODO_LIST.md) | ~~2 hr~~   |
 | ~~16~~ | ~~**Home Manager module test**~~                                                                                          | ~~Medium~~ done at `1e00553`, reduced at `e910e78`                                   | ~~1 hr~~   |
-| ~~17~~ | ~~**Extract banner text**~~                                                                                               | ~~Low~~ → TODO_LIST.md Low — still open                                              | ~~10 min~~ |
+| ~~17~~ | ~~**Extract banner text**~~                                                                                               | ~~Low~~ done at `6f7bc24` (`modules/shared/banner.nix`)                                              | ~~10 min~~ |
 | ~~18~~ | ~~**Additional SSH keys**~~                                                                                               | ~~Low~~ done at `c06d0d4`                                                            | ~~2 min~~  |
-| ~~19~~ | ~~**nix-darwin server module**~~                                                                                          | ~~Low~~ → ROADMAP.md "Cross-platform reach" — still open                             | ~~1 hr~~   |
-| ~~20~~ | ~~**age/sops-nix integration**~~                                                                                          | ~~Low~~ → ROADMAP.md "Ecosystem integration" — still open                            | ~~2 hr~~   |
+| ~~19~~ | ~~**nix-darwin server module**~~                                                                                          | ~~Low~~ **→ routed to ROADMAP theme 1 "Cross-platform reach" (darwinModules raw idea)**                             | ~~1 hr~~   |
+| ~~20~~ | ~~**age/sops-nix integration**~~                                                                                          | ~~Low~~ **→ routed to ROADMAP theme 2 "Ecosystem integration" (age/sops guide)**                            | ~~2 hr~~   |
 
 ---
 
@@ -126,7 +126,7 @@ These appear to be an incomplete key migration — the RSA key is staged for del
 
 11. ~~**README GitHub URL placeholder** — Still `yourusername`.~~ done at `db540d4`
 12. ~~**No CHANGELOG** — Three sessions of changes, no tracking.~~ done at `abe5144`
-13. ~~**No versioning** — No git tags.~~ → TODO_LIST.md High — still open
+13. ~~**No versioning** — No git tags.~~ done at `99d533b` (tag `v0.1.0`; now `v0.1.5` at `7007044`)
 14. ~~**Only one SSH key** — Single ed25519 key for single user.~~ done at `c06d0d4`
 
 ---
@@ -149,17 +149,17 @@ These appear to be an incomplete key migration — the RSA key is staged for del
 | ~~12~~ | ~~Add Home Manager module evaluation test~~                                                 | ~~Medium~~ done (`home-manager-module-evaluates`, `flake.nix:115`)                                                    | ~~1 hr~~   | ~~Testing~~   |
 | ~~13~~ | ~~Document crypto algorithm rationale and threat model~~                                    | ~~Medium~~ done at `abe5144`                                                                                          | ~~30 min~~ | ~~Docs~~      |
 | ~~14~~ | ~~Add fallback identity file handling or document prerequisite~~                            | ~~Medium~~ **Won't implement — `identityFile` is nullable and documented; key provisioning is outside module scope.** | ~~15 min~~ | ~~Config~~    |
-| ~~15~~ | ~~Extract banner text to separate file/constant~~                                           | ~~Medium~~ → TODO_LIST.md Low — still open                                                                            | ~~10 min~~ | ~~Refactor~~  |
-| ~~16~~ | ~~Add example configurations in `examples/`~~                                               | ~~Medium~~ → TODO_LIST.md Low — still open                                                                            | ~~30 min~~ | ~~Docs~~      |
+| ~~15~~ | ~~Extract banner text to separate file/constant~~                                           | ~~Medium~~ done at `6f7bc24` (`modules/shared/banner.nix`)                                                                            | ~~10 min~~ | ~~Refactor~~  |
+| ~~16~~ | ~~Add example configurations in `examples/`~~                                               | ~~Medium~~ done at `19170ed` (`examples/client.nix`, `examples/server.nix`; `examples-evaluate` check)                                                                            | ~~30 min~~ | ~~Docs~~      |
 | ~~17~~ | ~~Add NixOS VM integration test (sshd starts, key auth works)~~                             | ~~Medium~~ done at `1e00553`, removed at `e910e78` (restore tracked in TODO_LIST.md)                                  | ~~2 hr~~   | ~~Testing~~   |
 | ~~18~~ | ~~Add CONTRIBUTING.md~~                                                                     | ~~Low~~ done at `abe5144`                                                                                             | ~~15 min~~ | ~~Docs~~      |
 | ~~19~~ | ~~Add CHANGELOG.md~~                                                                        | ~~Low~~ done at `abe5144`                                                                                             | ~~10 min~~ | ~~Docs~~      |
 | ~~20~~ | ~~Add `.editorconfig`~~                                                                     | ~~Low~~ done at `2f25e95`                                                                                             | ~~5 min~~  | ~~Quality~~   |
-| ~~21~~ | ~~Add git versioning (v0.1.0 tag)~~                                                         | ~~Low~~ → TODO_LIST.md High — still open                                                                              | ~~5 min~~  | ~~Process~~   |
+| ~~21~~ | ~~Add git versioning (v0.1.0 tag)~~                                                         | ~~Low~~ done at `99d533b` (tag `v0.1.0`; now `v0.1.5` at `7007044`)                                                                              | ~~5 min~~  | ~~Process~~   |
 | ~~22~~ | ~~Add more SSH keys as needed~~                                                             | ~~Low~~ done at `c06d0d4`                                                                                             | ~~2 min~~  | ~~Config~~    |
-| ~~23~~ | ~~Consider nix-darwin server module~~                                                       | ~~Low~~ → ROADMAP.md "Cross-platform reach" — still open                                                              | ~~1 hr~~   | ~~Feature~~   |
-| ~~24~~ | ~~Consider age/sops-nix integration for private key management~~                            | ~~Low~~ → ROADMAP.md "Ecosystem integration" — still open                                                             | ~~2 hr~~   | ~~Feature~~   |
-| ~~25~~ | ~~Add `apps` output for CLI tools (key rotation, config lint)~~                             | ~~Low~~ → ROADMAP.md "Ecosystem integration" — still open                                                             | ~~3 hr~~   | ~~Feature~~   |
+| ~~23~~ | ~~Consider nix-darwin server module~~                                                       | ~~Low~~ **→ routed to ROADMAP theme 1 "Cross-platform reach" (darwinModules raw idea)**                                                              | ~~1 hr~~   | ~~Feature~~   |
+| ~~24~~ | ~~Consider age/sops-nix integration for private key management~~                            | ~~Low~~ **→ routed to ROADMAP theme 2 "Ecosystem integration" (age/sops guide)**                                                             | ~~2 hr~~   | ~~Feature~~   |
+| ~~25~~ | ~~Add `apps` output for CLI tools (key rotation, config lint)~~                             | ~~Low~~ **NOT-DO — no `apps` output by design: `nix flake check` is the single command and the checks replace CLI tools (AGENTS.md "Flake outputs"; session-6 F/21)**                                                             | ~~3 hr~~   | ~~Feature~~   |
 
 ---
 

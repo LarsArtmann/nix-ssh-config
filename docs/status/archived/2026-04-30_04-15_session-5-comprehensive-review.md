@@ -57,9 +57,9 @@ Full codebase review and refactoring session. Read every file, cross-referenced 
 | ~~10~~ | ~~Evaluate/remove unused `home-manager` input~~     | ~~Medium~~ done (decision: keep — powers the HM eval checks; recorded in AGENTS.md/ROADMAP.md)                   | ~~Kept for `checks` — could use `nixpkgs.lib.evalModules` directly instead. Decision needed.~~                                            |       |
 | ~~11~~ | ~~Crypto algorithm rationale documentation~~        | ~~Low~~ done at `abe5144`                                                                                        | ~~Why these specific algorithms, what threat model they address.~~                                                                        |       |
 | ~~12~~ | ~~`apps` output (vm-test, fmt-check)~~              | ~~Low~~ done at `1e00553`, removed at `e910e78` (formatting now covered by `checks.*.format`)                    | ~~Convenience commands.~~                                                                                                                 |       |
-| ~~13~~ | ~~nix-darwin server module (`darwinModules`)~~      | ~~Low~~ → ROADMAP.md "Cross-platform reach" — still open                                                         | ~~macOS sshd configuration.~~                                                                                                             |       |
-| ~~14~~ | ~~age/sops-nix integration~~                        | ~~Low~~ → ROADMAP.md "Ecosystem integration" — still open                                                        | ~~Secret management for SSH keys.~~                                                                                                       |       |
-| ~~15~~ | ~~Git versioning (v0.1.0 tag)~~                     | ~~Low~~ → TODO_LIST.md High — still open                                                                         | ~~First release tag.~~                                                                                                                    |       |
+| ~~13~~ | ~~nix-darwin server module (`darwinModules`)~~      | ~~Low~~ **→ routed to ROADMAP theme 1 "Cross-platform reach" (darwinModules raw idea)**                                                         | ~~macOS sshd configuration.~~                                                                                                             |       |
+| ~~14~~ | ~~age/sops-nix integration~~                        | ~~Low~~ **→ routed to ROADMAP theme 2 "Ecosystem integration" (age/sops guide)**                                                        | ~~Secret management for SSH keys.~~                                                                                                       |       |
+| ~~15~~ | ~~Git versioning (v0.1.0 tag)~~                     | ~~Low~~ done at `99d533b` (tag `v0.1.0`; now `v0.1.5` at `7007044`)                                                                         | ~~First release tag.~~                                                                                                                    |       |
 
 ---
 
@@ -80,13 +80,13 @@ Nothing. All changes evaluate cleanly. `nix flake check --all-systems` passes on
 | ~~5~~  | ~~**No `description` on shared crypto module**~~               | ~~`crypto.nix` has no module header explaining purpose~~ **Won't implement — rationale deliberately lives in README, not code (session 6 decision D1).**                                    | ~~Add header comment with algorithm rationale and version requirements~~                                             |
 | ~~6~~  | ~~**`AuthorizedKeysFile` uses space separator**~~              | ~~Hardcoded in NixOS module~~ done (documented inline at `modules/nixos/ssh.nix:89` and in AGENTS.md)                                                                                       | ~~Should be documented that spaces are the sshd_config separator for this directive~~                                |
 | ~~7~~  | ~~**`builtins.pathExists` in HM module**~~                     | ~~Runtime path check for OrbStack/Colima configs~~ done (documented in option descriptions and README options table)                                                                        | ~~This is evaluated at build time — works correctly but may surprise contributors~~                                  |
-| ~~8~~  | ~~**No `lib.types.nullOr` on bannerText content validation**~~ | ~~Accepts any string~~ → TODO_LIST.md Medium — still open                                                                                                                                   | ~~Could validate banner doesn't contain control characters that break sshd~~                                         |
+| ~~8~~  | ~~**No `lib.types.nullOr` on bannerText content validation**~~ | ~~Accepts any string~~ done at `091dfbf` (control-char rejection; `nixos-banner` check)                                                                                                                                   | ~~Could validate banner doesn't contain control characters that break sshd~~                                         |
 | ~~9~~  | ~~**Checks only verify evaluation, not runtime**~~             | ~~`nix flake check` proves modules evaluate, not that sshd actually starts~~ done at `1e00553` (content assertions + VM test), reduced at `e910e78` — remaining gap tracked in TODO_LIST.md | ~~VM integration tests would close this gap~~                                                                        |
 | ~~10~~ | ~~**`stateVersion` warning in NixOS checks**~~                 | ~~Test config doesn't set `system.stateVersion`, produces warning~~ done at `1e00553` (`lib.mkDefault "25.05"`)                                                                             | ~~Add `system.stateVersion = "25.05";` to test config for clean output~~                                             |
 
 ---
 
-## F. Top 25 Things to Do Next
+## f) Top 25 Things to Do Next
 
 ### Priority 1 — Critical/High Impact
 
@@ -126,17 +126,17 @@ Nothing. All changes evaluate cleanly. `nix flake check --all-systems` passes on
 | ~~17~~ | ~~Consider renaming `ssh-config` to `ssh.client`~~                         | ~~30 min~~ done (deferred to hypothetical v2.0 — ROADMAP.md Non-goals)                    | ~~More conventional Nix module naming~~                       |
 | ~~18~~ | ~~Add crypto algorithm rationale section to README~~                       | ~~30 min~~ done at `abe5144`                                                              | ~~Explains threat model and algorithm choices~~               |
 | ~~19~~ | ~~Document `AuthorizedKeysFile` space-separator behavior~~                 | ~~5 min~~ done (inline comment at `modules/nixos/ssh.nix:89` + AGENTS.md)                 | ~~Prevents confusion about why spaces not commas~~            |
-| ~~20~~ | ~~Add `nix-darwin` server module (`darwinModules`)~~                       | ~~1 hr~~ → ROADMAP.md "Cross-platform reach" — still open                                 | ~~Cross-platform server config~~                              |
+| ~~20~~ | ~~Add `nix-darwin` server module (`darwinModules`)~~                       | ~~1 hr~~ **→ routed to ROADMAP theme 1 "Cross-platform reach" (darwinModules raw idea)**                                 | ~~Cross-platform server config~~                              |
 
 ### Priority 5 — Future
 
 | #      | Task                                                                      | Effort                                                      | Impact                                     |
 | ------ | ------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------ |
-| ~~21~~ | ~~Git versioning (v0.1.0 tag)~~                                           | ~~5 min~~ → TODO_LIST.md High — still open                  | ~~First release~~                          |
-| ~~22~~ | ~~age/sops-nix integration for secret management~~                        | ~~2 hr~~ → ROADMAP.md "Ecosystem integration" — still open  | ~~Secure private key distribution~~        |
-| ~~23~~ | ~~Post-quantum signature migration plan (ML-DSA)~~                        | ~~TBD~~ → ROADMAP.md "Post-quantum completion" — still open | ~~Future-proof when OpenSSH adds support~~ |
-| ~~24~~ | ~~Consider `lib.types.nullOr` validation on bannerText~~                  | ~~15 min~~ → TODO_LIST.md Medium — still open               | ~~Prevents invalid sshd configs~~          |
-| ~~25~~ | ~~Explore NixOS `nixos/lib/testing-python.nix` for multi-node SSH tests~~ | ~~2 hr~~ → ROADMAP.md "Test depth" — still open             | ~~End-to-end client↔server verification~~  |
+| ~~21~~ | ~~Git versioning (v0.1.0 tag)~~                                           | ~~5 min~~ done at `99d533b` (tag `v0.1.0`; now `v0.1.5` at `7007044`)                  | ~~First release~~                          |
+| ~~22~~ | ~~age/sops-nix integration for secret management~~                        | ~~2 hr~~ **→ routed to ROADMAP theme 2 "Ecosystem integration" (age/sops guide)**  | ~~Secure private key distribution~~        |
+| ~~23~~ | ~~Post-quantum signature migration plan (ML-DSA)~~                        | ~~TBD~~ **→ routed to ROADMAP theme 4 "Post-quantum completion" (ML-DSA watch)** | ~~Future-proof when OpenSSH adds support~~ |
+| ~~24~~ | ~~Consider `lib.types.nullOr` validation on bannerText~~                  | ~~15 min~~ done at `091dfbf` (module assertion rejects control characters)               | ~~Prevents invalid sshd configs~~          |
+| ~~25~~ | ~~Explore NixOS `nixos/lib/testing-python.nix` for multi-node SSH tests~~ | ~~2 hr~~ done — multi-node VM test landed 2026-08-29 (`nixos-vm-sshd`, `tests/checks.nix`; ROADMAP theme 3 records it DONE)             | ~~End-to-end client↔server verification~~  |
 
 ---
 
