@@ -9,6 +9,8 @@
 
 Both open Test-depth rows are executed, kill-switch-proven in both directions, and all four project gates are green on the final tree (`fmt=0 statix=0 eval-all=0 flake-check=0`, exit codes in hand). The stronger full-block fixture assertions paid for themselves on their very first run: they exposed that Home Manager stores the block `header` line inside the block data — previously invisible to per-field assertions — and the faster VM script exposed a latent boot race in the kbd-server positive control (root-caused via transcript, fixed with explicit readiness waits, re-verified twice). Three self-caused inefficiencies are owned below (d2, d3, and the kill-switch asymmetry in e).
 
+<!-- session metrics table (counts of the session's work): inventoried 2026-12-01, no action items, nothing to strike -->
+<!-- check-rows:ledger -->
 | Metric                             | Count                                                |
 | ---------------------------------- | ---------------------------------------------------- |
 | TODO rows executed (of 2 open)     | 2                                                    |
