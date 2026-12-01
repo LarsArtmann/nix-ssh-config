@@ -1515,14 +1515,23 @@
             # The once-per-session marker: a pre-set SSH_FASTFETCH_SHOWN
             # must suppress the greeting (the exported marker is how su
             # and tmux panes stay silent without re-running sshd's env).
+            # Negative assertions strip ANSI first: a FIRED fastfetch
+            # colorizes its labels on the pty ("ESC[36mOS ESC[0m:"), so
+            # the literal "OS:" never appears in raw output — checking
+            # raw text would pass even when the hook fired (kill-switch
+            # finding 2026-12-01: the un-stripped marker subtest survived
+            # a guard removed entirely).
             with subtest("session marker suppresses a repeat greeting"):
+                import re
+
                 status, output = client.execute(
                     "ssh -i /root/test-key"
                     + ssh_flags
                     + " -tt testuser@server 'SSH_FASTFETCH_SHOWN=1 bash -lc true' </dev/null 2>&1"
                 )
                 assert status == 0, f"marker login failed (status {status}): {output}"
-                assert "OS:" not in output, (
+                clean_marker = re.compile(r"\x1b\[[0-9;]*m").sub("", output)
+                assert "OS:" not in clean_marker, (
                     f"fastfetch ignored the session marker: {output}"
                 )
 
@@ -1530,17 +1539,21 @@
             # (non-SSH) login shells silent — scp/rsync/systemd output
             # contracts depend on this.
             with subtest("fastfetch stays quiet for commands and local shells"):
+                import re
+
                 status, output = client.execute(
                     "ssh -i /root/test-key"
                     + ssh_batch
                     + " testuser@server -- true 2>&1"
                 )
                 assert status == 0, f"plain command login failed: {output}"
-                assert "OS:" not in output, (
+                clean_quiet = re.compile(r"\x1b\[[0-9;]*m").sub("", output)
+                assert "OS:" not in clean_quiet, (
                     f"fastfetch leaked into a non-interactive command: {output}"
                 )
                 local = server.succeed('bash -lc "true"')
-                assert "OS:" not in local, (
+                clean_local = re.compile(r"\x1b\[[0-9;]*m").sub("", local)
+                assert "OS:" not in clean_local, (
                     f"fastfetch fired on a local non-SSH login shell: {local}"
                 )
 
